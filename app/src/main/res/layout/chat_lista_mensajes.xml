@@ -67,7 +67,7 @@
             android:textColorHint="#9E9E9E"
             android:textSize="14sp" />
 
-        <!-- Filtros de Categoría -->
+        <!-- Filtros de Categoría -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -111,7 +111,7 @@
                 android:textSize="13sp" />
         </LinearLayout>
 
-        <!-- Lista de Tarjetas de Conversación -->
+        <!-- Lista de Tarjetas de Conversación -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -120,6 +120,7 @@
 
             <!-- Chat 1: Ana García -->
             <LinearLayout
+                android:id="@+id/cardChat1"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
@@ -154,10 +155,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvUltimoMensaje1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Último mensaje de la conversación..."
+                        android:text="Hola, hoy Lucas ha dormido regular..."
                         android:textColor="#9E9E9E"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -173,6 +175,7 @@
 
             <!-- Chat 2: Carlos López -->
             <LinearLayout
+                android:id="@+id/cardChat2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
@@ -207,10 +210,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvUltimoMensaje2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Último mensaje de la conversación..."
+                        android:text="Gracias por avisar de la excursión."
                         android:textColor="#9E9E9E"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -226,6 +230,7 @@
 
             <!-- Chat 3: Equipo Educador -->
             <LinearLayout
+                android:id="@+id/cardChat3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
@@ -260,10 +265,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvUltimoMensaje3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Último mensaje de la conversación..."
+                        android:text="Reunión de coordinación a las 17:00."
                         android:textColor="#9E9E9E"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -279,6 +285,7 @@
 
             <!-- Chat 4: Laura Fernández -->
             <LinearLayout
+                android:id="@+id/cardChat4"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
@@ -313,10 +320,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvUltimoMensaje4"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Último mensaje de la conversación..."
+                        android:text="Hoy viene a recogerle su abuela."
                         android:textColor="#9E9E9E"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -332,6 +340,7 @@
 
             <!-- Chat 5: Pedro Martínez -->
             <LinearLayout
+                android:id="@+id/cardChat5"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
@@ -366,10 +375,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvUltimoMensaje5"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Último mensaje de la conversación..."
+                        android:text="Llevamos pañales nuevos mañana."
                         android:textColor="#9E9E9E"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -385,6 +395,7 @@
 
             <!-- Chat 6: Dirección -->
             <LinearLayout
+                android:id="@+id/cardChat6"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"
@@ -419,10 +430,11 @@
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tvUltimoMensaje6"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Último mensaje de la conversación..."
+                        android:text="Revisado el menú de la semana 2."
                         android:textColor="#9E9E9E"
                         android:textSize="12sp" />
                 </LinearLayout>

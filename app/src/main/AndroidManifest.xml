@@ -11,24 +11,59 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.GestionGuarderia">
+
         <activity
             android:name=".SplashScreen"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity
             android:name=".LoginActivity"
-            android:exported="false"/>
+            android:exported="false" />
         <activity
             android:name=".ForgotPasswordActivity"
-            android:exported="false"/>
+            android:exported="false" />
         <activity
             android:name=".EmailSentActivity"
-            android:exported="false"/>
+            android:exported="false" />
+
+        <!-- Módulo Educador -->
+        <activity android:name=".EducadorDashboardEducador" android:exported="false" />
+        <activity android:name=".EducadorConfirmacionVinculacion" android:exported="false" />
+        <activity android:name=".EducadorConfirmarRegistroDiario" android:exported="false" />
+        <activity android:name=".EducadorEliminarRegistro" android:exported="false" />
+        <activity android:name=".EducadorFichaAlumnoRegistro" android:exported="false" />
+
+        <!-- Módulo Usuario -->
+        <activity android:name=".UsuarioPerfilEducador" android:exported="false" />
+        <activity android:name=".UsuarioCambiarContrasenaEducador" android:exported="false" />
+        <activity android:name=".UsuarioConfirmacionRegistro" android:exported="false" />
+        <activity android:name=".UsuarioConfirmarCambioEducador" android:exported="false" />
+
+        <!-- Módulo Comida -->
+        <activity android:name=".ComidaMenuSemanal" android:exported="false" />
+        <activity android:name=".ComidaCrearMenuSemanal" android:exported="false" />
+        <activity android:name=".ComidaConfirmacionMenu" android:exported="false" />
+
+        <!-- Módulo Calendario -->
+        <activity android:name=".CalendarioVistaCalendario" android:exported="false" />
+        <activity android:name=".CalendarioCrearActividad" android:exported="false" />
+        <activity android:name=".CalendarioConfirmarActividad" android:exported="false" />
+        <activity android:name=".CalendarioEliminarActividad" android:exported="false" />
+
+        <!-- Módulo Avisos -->
+        <activity android:name=".AvisoListaAviso" android:exported="false" />
+        <activity android:name=".AvisoCrearAviso" android:exported="false" />
+        <activity android:name=".AvisoConfirmarAviso" android:exported="false" />
+        <activity android:name=".AvisoConfirmacionRegistro" android:exported="false" />
+        <activity android:name=".AvisoEliminarAviso" android:exported="false" />
+
+        <!-- Módulo Chat -->
+        <activity android:name=".ChatListaMensajes" android:exported="false" />
+
     </application>
 
 </manifest>

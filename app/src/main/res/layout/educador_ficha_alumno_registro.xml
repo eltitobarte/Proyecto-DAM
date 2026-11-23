@@ -16,8 +16,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@android:color/white"
-            android:padding="12dp"
-            android:elevation="2dp">
+            android:elevation="2dp"
+            android:padding="12dp">
 
             <ImageView
                 android:id="@+id/btnMenu"
@@ -204,8 +204,8 @@
                     android:id="@+id/btnMenuBiberon"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
                     android:background="#A3C9A8"
                     android:gravity="center"
                     android:padding="8dp"
@@ -218,8 +218,8 @@
                     android:id="@+id/btnMenuTriturada"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginHorizontal="2dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="8dp"
@@ -231,8 +231,8 @@
                     android:id="@+id/btnMenuSolida"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="8dp"
@@ -257,6 +257,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/btnMl120"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -268,10 +269,11 @@
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/btnMl180"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#A3C9A8"
                     android:gravity="center"
                     android:padding="8dp"
@@ -281,10 +283,11 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnMl210"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="8dp"
@@ -293,10 +296,11 @@
                     android:textSize="12sp" />
 
                 <TextView
+                    android:id="@+id/btnMl240"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="8dp"
@@ -321,6 +325,7 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/btnPorc0"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -332,10 +337,11 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/btnPorc25"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="8dp"
@@ -344,10 +350,11 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/btnPorc50"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="8dp"
@@ -356,10 +363,11 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/btnPorc75"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="8dp"
@@ -368,10 +376,11 @@
                     android:textSize="11sp" />
 
                 <TextView
+                    android:id="@+id/btnPorc100"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#A3C9A8"
                     android:gravity="center"
                     android:padding="8dp"
@@ -408,6 +417,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnPipi0"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -418,10 +428,11 @@
                     android:textColor="#616161" />
 
                 <TextView
+                    android:id="@+id/btnPipi1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="6dp"
@@ -429,10 +440,11 @@
                     android:textColor="#616161" />
 
                 <TextView
+                    android:id="@+id/btnPipi2"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#A3C9A8"
                     android:gravity="center"
                     android:padding="6dp"
@@ -441,10 +453,11 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnPipi3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="6dp"
@@ -452,10 +465,11 @@
                     android:textColor="#616161" />
 
                 <TextView
+                    android:id="@+id/btnPipi4"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="6dp"
@@ -480,6 +494,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnCaca0"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
@@ -490,10 +505,11 @@
                     android:textColor="#616161" />
 
                 <TextView
+                    android:id="@+id/btnCaca1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#A3C9A8"
                     android:gravity="center"
                     android:padding="6dp"
@@ -502,10 +518,11 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/btnCaca2"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="6dp"
@@ -513,22 +530,22 @@
                     android:textColor="#616161" />
 
                 <TextView
+                    android:id="@+id/btnCaca3"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginStart="4dp"
+                    android:layout_weight="1"
                     android:background="#F0F0F0"
                     android:gravity="center"
                     android:padding="6dp"
                     android:text="3+"
                     android:textColor="#616161" />
 
-                <!-- Espacio sobrante para alinear con la fila de arriba de 5 opciones -->
                 <View
                     android:layout_width="0dp"
                     android:layout_height="1dp"
-                    android:layout_weight="1"
-                    android:layout_marginStart="4dp" />
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1" />
             </LinearLayout>
 
             <!-- SECCIÓN 4: OBSERVACIONES -->
