@@ -177,7 +177,8 @@ public class ConfigApp extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         String role = "GUEST"; // Role por defecto
 
-        String query = "SELECT user FROM " + this.table + " WHERE id = ?";
+        String query = "SELECT role FROM " + this.table + " WHERE id = ?";
+
         Cursor cursor = db.rawQuery(query, this.row);
 
         if (cursor != null) {
@@ -216,7 +217,8 @@ public class ConfigApp extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         String token = "";
 
-        String query = "SELECT user FROM " + this.table + " WHERE id = ?";
+        String query = "SELECT token FROM " + this.table + " WHERE id = ?";
+
         Cursor cursor = db.rawQuery(query, this.row);
 
         if (cursor != null) {
