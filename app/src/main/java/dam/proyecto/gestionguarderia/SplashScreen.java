@@ -26,9 +26,11 @@ public class SplashScreen extends AppCompatActivity {
             return insets;
         });
 
-        // TODO SERVICIOS
+        // TODO: aquí habría que preparar la base de datos y mirar si ya hay una sesión abierta
         Intent login = new Intent(SplashScreen.this, LoginActivity.class);
         startActivity(login);
+        // Cerramos el splash para que al darle atrás desde el login no vuelva aquí otra vez
+        finish();
 
     }
 }
