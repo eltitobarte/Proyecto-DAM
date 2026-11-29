@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Configuracion de red para desarrollo.
+
+    Android 9+ bloquea por defecto las conexiones HTTP sin TLS. El backend
+    SERVER se levanta en local con `symfony server:start` o `php -S`, por lo
+    que aqui se permite el trafico en claro. En produccion habria que usar
+    HTTPS y eliminar esta excepcion.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
