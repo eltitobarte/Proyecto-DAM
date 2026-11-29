@@ -156,7 +156,7 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Requisito 1: Mínimo 8 caracteres (Verde) -->
+            <!-- Requisito 1: Mínimo 8 caracteres -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -165,67 +165,73 @@
                 android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:background="#22C55E"
-                    android:gravity="center"
-                    android:text="✓"
-                    android:textColor="@android:color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="Mínimo 8 caracteres"
-                    android:textColor="#000000"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- Requisito 2: Al menos 1 número (Verde) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
-                    android:background="#22C55E"
-                    android:gravity="center"
-                    android:text="✓"
-                    android:textColor="@android:color/white"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:text="Al menos 1 número"
-                    android:textColor="#000000"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- Requisito 3: Al menos 1 mayúscula (Gris) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
+                    android:id="@+id/chkReqLongitud"
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:background="#E0E0E0"
                     android:gravity="center"
-                    android:textSize="12sp" />
+                    android:textColor="@android:color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvReqLongitud"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="Mínimo 8 caracteres"
+                    android:textColor="#757575"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Requisito 2: Al menos 1 número -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chkReqNumero"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="#E0E0E0"
+                    android:gravity="center"
+                    android:textColor="@android:color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvReqNumero"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:text="Al menos 1 número"
+                    android:textColor="#757575"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- Requisito 3: Al menos 1 mayúscula -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chkReqMayuscula"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:background="#E0E0E0"
+                    android:gravity="center"
+                    android:textColor="@android:color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvReqMayuscula"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"
@@ -234,7 +240,7 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
-            <!-- Requisito 4: Al menos 1 símbolo (Gris) -->
+            <!-- Requisito 4: Al menos 1 símbolo -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -243,13 +249,17 @@
                 android:orientation="horizontal">
 
                 <TextView
+                    android:id="@+id/chkReqSimbolo"
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:background="#E0E0E0"
                     android:gravity="center"
-                    android:textSize="12sp" />
+                    android:textColor="@android:color/white"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvReqSimbolo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="12dp"

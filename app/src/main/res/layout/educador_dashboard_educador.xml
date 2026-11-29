@@ -16,8 +16,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@android:color/white"
-            android:padding="12dp"
-            android:elevation="2dp">
+            android:elevation="2dp"
+            android:padding="12dp">
 
             <ImageView
                 android:id="@+id/btnMenu"
@@ -55,8 +55,8 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginStart="12dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
@@ -72,16 +72,17 @@
                     android:id="@+id/tvAlumnosPresentes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="12 alumnos presentes hoy"
+                    android:text="5 alumnos presentes hoy"
                     android:textColor="#757575"
                     android:textSize="14sp" />
             </LinearLayout>
 
             <TextView
-                android:id="@+id/btnAñadir"
+                android:id="@+id/btnAnadir"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_vertical"
+                android:padding="4dp"
                 android:text="+ Añadir"
                 android:textColor="#80CBC4"
                 android:textSize="14sp"
