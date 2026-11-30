@@ -113,7 +113,6 @@
             android:layout_height="48dp"
             android:layout_marginStart="32dp"
             android:layout_marginTop="4dp"
-            android:buttonTint="@color/black"
             android:gravity="center_vertical"
             android:minHeight="48dp"
             android:minWidth="0dp"

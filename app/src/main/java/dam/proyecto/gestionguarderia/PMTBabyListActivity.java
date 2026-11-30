@@ -31,7 +31,7 @@ public class PMTBabyListActivity extends AppCompatActivity {
         });
 
         // Arriba: el menú hace de "volver" y el muñeco lleva al perfil
-        findViewById(R.id.ivMenu).setOnClickListener(v -> finish());
+        findViewById(R.id.ivBack).setOnClickListener(v -> finish());
         findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
 
         // Preparamos la lista de menores con datos de ejemplo

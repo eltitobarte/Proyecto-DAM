@@ -82,7 +82,7 @@ public class PMTPasswordActivity extends AppCompatActivity {
         findViewById(R.id.btnCancel).setOnClickListener(v -> finish());
 
         // Barra superior
-        findViewById(R.id.ivMenu).setOnClickListener(v -> finish());
+        findViewById(R.id.ivBack).setOnClickListener(v -> finish());
         findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
     }
 

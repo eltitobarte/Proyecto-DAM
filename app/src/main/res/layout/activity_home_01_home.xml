@@ -39,15 +39,6 @@
             android:paddingStart="12dp"
             android:paddingEnd="12dp">
 
-            <!-- Icono de menú (izquierda) -->
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:id="@+id/ivMenu"
-                android:contentDescription="@string/cd_menu"
-                android:padding="12dp"
-                android:src="@drawable/ic_menu_24"
-                app:tint="@color/tile_dark" />
 
             <!-- Título. weight=1 para empujar el icono de perfil a la derecha -->
             <TextView

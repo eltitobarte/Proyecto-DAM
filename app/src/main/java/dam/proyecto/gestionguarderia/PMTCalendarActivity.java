@@ -43,7 +43,7 @@ public class PMTCalendarActivity extends AppCompatActivity {
         });
 
         // Barra superior: el menú vuelve atrás y el muñeco lleva al perfil
-        findViewById(R.id.ivMenu).setOnClickListener(v -> finish());
+        findViewById(R.id.ivBack).setOnClickListener(v -> finish());
         findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
     }
 }

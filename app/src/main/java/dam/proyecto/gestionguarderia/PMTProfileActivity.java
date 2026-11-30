@@ -29,7 +29,7 @@ public class PMTProfileActivity extends AppCompatActivity {
         });
 
         // El icono de menú vuelve atrás; el del muñeco no hace nada porque ya estamos en el perfil
-        findViewById(R.id.ivMenu).setOnClickListener(v -> finish());
+        findViewById(R.id.ivBack).setOnClickListener(v -> finish());
 
         // Menores: lleva al listado de niños
         findViewById(R.id.cardMinors).setOnClickListener(v -> startActivity(new Intent(this, PMTBabyListActivity.class)));

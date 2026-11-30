@@ -29,7 +29,7 @@ public class PMTChatListActivity extends AppCompatActivity {
             return insets;
         });
 
-        findViewById(R.id.ivMenu).setOnClickListener(v -> finish());
+        findViewById(R.id.ivBack).setOnClickListener(v -> finish());
         findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
 
         List<Conversacion> conversaciones = datosDeEjemplo();

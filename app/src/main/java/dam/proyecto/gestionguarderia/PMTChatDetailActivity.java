@@ -45,13 +45,10 @@ public class PMTChatDetailActivity extends AppCompatActivity {
 
         findViewById(R.id.btnSend).setOnClickListener(v -> enviarMensaje());
 
-        // Estos tres botones todavía no hacen nada
+        // Este botón todavía no hace nada
         findViewById(R.id.btnImage).setOnClickListener(v -> avisoProximamente());
-        findViewById(R.id.btnCode).setOnClickListener(v -> avisoProximamente());
-        findViewById(R.id.btnMic).setOnClickListener(v -> avisoProximamente());
 
         // Barra superior: la flecha y el menú vuelven atrás, el muñeco va al perfil
-        findViewById(R.id.ivMenu).setOnClickListener(v -> finish());
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
         findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
     }

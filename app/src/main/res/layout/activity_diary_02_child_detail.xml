@@ -43,11 +43,11 @@
             <ImageView
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:id="@+id/ivMenu"
-                android:contentDescription="@string/cd_menu"
+                android:id="@+id/ivBack"
+                android:contentDescription="@string/cd_back"
                 android:padding="12dp"
-                android:src="@drawable/ic_menu_24"
-                app:tint="@color/tile_dark" />
+                android:src="@drawable/ic_arrow_back_24"
+                app:tint="@color/on_surface" />
 
             <TextView
                 android:layout_width="0dp"

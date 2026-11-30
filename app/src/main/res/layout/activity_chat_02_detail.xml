@@ -4,9 +4,9 @@
 
     Estructura:
       LinearLayout vertical
-        ├─ barra superior (menú, volver y perfil)
-        ├─ lista de mensajes (con scroll)
-        └─ caja de escritura con el botón de enviar
+        ├─ barra superior (volver y perfil)
+        ├─ lista de mensajes (con scroll, ocupa el espacio que sobra)
+        └─ caja de escritura pegada abajo
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
@@ -30,15 +30,6 @@
         android:orientation="horizontal"
         android:paddingStart="12dp"
         android:paddingEnd="12dp">
-
-        <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:id="@+id/ivMenu"
-                android:contentDescription="@string/cd_menu"
-            android:padding="12dp"
-            android:src="@drawable/ic_menu_24"
-            app:tint="@color/tile_dark" />
 
         <ImageView
             android:layout_width="48dp"
@@ -115,7 +106,7 @@
         android:layout_height="114dp"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="90dp"
+        android:layout_marginBottom="16dp"
         android:background="@drawable/bg_chat_input"
         android:orientation="vertical"
         android:padding="16dp">
@@ -133,7 +124,7 @@
             android:textColorHint="@color/text_hint_soft"
             android:textSize="16sp" />
 
-        <!-- Fila de acciones: adjuntar, código, voz y enviar -->
+        <!-- Fila de acciones: adjuntar y enviar -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="36dp"
@@ -148,26 +139,6 @@
                 android:contentDescription="@string/cd_attach_image"
                 android:padding="8dp"
                 android:src="@drawable/ic_image_24"
-                app:tint="@color/tile_dark" />
-
-            <ImageView
-                android:id="@+id/btnCode"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginStart="8dp"
-                android:contentDescription="@string/cd_code"
-                android:padding="8dp"
-                android:src="@drawable/ic_code_24"
-                app:tint="@color/tile_dark" />
-
-            <ImageView
-                android:id="@+id/btnMic"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginStart="8dp"
-                android:contentDescription="@string/cd_mic"
-                android:padding="8dp"
-                android:src="@drawable/ic_mic_24"
                 app:tint="@color/tile_dark" />
 
             <Space
