@@ -10,7 +10,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AvisoConfirmarAviso extends AppCompatActivity {
+public class PROAvisoConfirmarAviso extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView btnEditarRapidoAviso;
@@ -24,7 +24,7 @@ public class AvisoConfirmarAviso extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.aviso_confirmar_aviso);
+        setContentView(R.layout.activity_pro_08_aviso_confirmar_aviso);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -61,7 +61,7 @@ public class AvisoConfirmarAviso extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoConfirmarAviso.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROAvisoConfirmarAviso.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -70,7 +70,7 @@ public class AvisoConfirmarAviso extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoConfirmarAviso.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROAvisoConfirmarAviso.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -89,7 +89,7 @@ public class AvisoConfirmarAviso extends AppCompatActivity {
         btnConfirmarPublicar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoConfirmarAviso.this, AvisoConfirmacionRegistro.class);
+                Intent intent = new Intent(PROAvisoConfirmarAviso.this, PROAvisoConfirmacionRegistro.class);
                 intent.putExtra("NUEVO_AVISO_TITULO", tituloAviso);
                 intent.putExtra("NUEVO_AVISO_DESC", descripcionAviso);
                 startActivity(intent);
@@ -101,10 +101,10 @@ public class AvisoConfirmarAviso extends AppCompatActivity {
         btnCancelarConfirmarAviso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(AvisoConfirmarAviso.this,
+                Toast.makeText(PROAvisoConfirmarAviso.this,
                         "Publicación cancelada", Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(AvisoConfirmarAviso.this, AvisoListaAviso.class);
+                Intent intent = new Intent(PROAvisoConfirmarAviso.this, PROAvisoListaAviso.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
                 finish();

@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class UsuarioConfirmacionRegistro extends AppCompatActivity {
+public class PROUsuarioConfirmacionRegistro extends AppCompatActivity {
 
     private TextView tvIconoCheckUsuario, tvTituloConfirmacionUsuario, tvSubtituloConfirmacionUsuario;
     private Handler handler;
@@ -18,7 +18,7 @@ public class UsuarioConfirmacionRegistro extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.usuario_confirmacion_registro);
+        setContentView(R.layout.activity_pro_22_usuario_confirmacion_registro);
 
         // 1. Enlazar vistas del XML
         tvIconoCheckUsuario = findViewById(R.id.tvIconoCheckUsuario);
@@ -46,7 +46,7 @@ public class UsuarioConfirmacionRegistro extends AppCompatActivity {
     }
 
     private void volverAlPerfil() {
-        Intent intent = new Intent(UsuarioConfirmacionRegistro.this, UsuarioPerfilEducador.class);
+        Intent intent = new Intent(PROUsuarioConfirmacionRegistro.this, PROUsuarioPerfilEducador.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
         finish();

@@ -13,7 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class UsuarioPerfilEducador extends AppCompatActivity {
+public class PROUsuarioPerfilEducador extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView tvAvatarUsuario, tvNombreUsuarioCabecera, tvRolUsuarioCabecera;
@@ -24,7 +24,7 @@ public class UsuarioPerfilEducador extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.usuario_perfil_educador);
+        setContentView(R.layout.activity_pro_19_usuario_perfil_educador);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -46,7 +46,7 @@ public class UsuarioPerfilEducador extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(UsuarioPerfilEducador.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROUsuarioPerfilEducador.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -55,23 +55,23 @@ public class UsuarioPerfilEducador extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(UsuarioPerfilEducador.this, "Ya estás en tu perfil", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PROUsuarioPerfilEducador.this, "Ya estás en tu perfil", Toast.LENGTH_SHORT).show();
             }
         });
 
-        // 3. Botón Cambiar contraseña -> Navega a UsuarioCambiarContrasenaEducador
+        // 3. Botón Cambiar contraseña -> Navega a PROUsuarioCambiarContrasenaEducador
         btnCambiarContrasena.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String nombre = tvNombrePerfil.getText().toString();
                 String correo = tvCorreoPerfil.getText().toString();
 
-                // Descomenta estas líneas en cuanto creemos UsuarioCambiarContrasenaEducador.java:
-                // Intent intent = new Intent(UsuarioPerfilEducador.this, UsuarioCambiarContrasenaEducador.class);
+                // Descomenta estas líneas en cuanto creemos PROUsuarioCambiarContrasenaEducador.java:
+                // Intent intent = new Intent(PROUsuarioPerfilEducador.this, PROUsuarioCambiarContrasenaEducador.class);
                 // intent.putExtra("NOMBRE_USUARIO", nombre);
                 // intent.putExtra("CORREO_USUARIO", correo);
                 // startActivity(intent);
-                Toast.makeText(UsuarioPerfilEducador.this, "Abriendo cambio de contraseña...", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PROUsuarioPerfilEducador.this, "Abriendo cambio de contraseña...", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -79,14 +79,14 @@ public class UsuarioPerfilEducador extends AppCompatActivity {
         btnCerrarSesion.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                new AlertDialog.Builder(UsuarioPerfilEducador.this)
+                new AlertDialog.Builder(PROUsuarioPerfilEducador.this)
                         .setTitle("Cerrar sesión")
                         .setMessage("¿Seguro que quieres cerrar tu sesión actual?")
                         .setPositiveButton("Sí, salir", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                Toast.makeText(UsuarioPerfilEducador.this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
-                                Intent intent = new Intent(UsuarioPerfilEducador.this, EducadorDashboardEducador.class);
+                                Toast.makeText(PROUsuarioPerfilEducador.this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
+                                Intent intent = new Intent(PROUsuarioPerfilEducador.this, PROEducadorDashboardEducador.class);
                                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
                                 startActivity(intent);
                                 finish();

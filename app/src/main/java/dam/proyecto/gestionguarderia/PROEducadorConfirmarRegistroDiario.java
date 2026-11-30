@@ -9,7 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class EducadorConfirmarRegistroDiario extends AppCompatActivity {
+public class PROEducadorConfirmarRegistroDiario extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView btnEditarRapido, tvSubtituloAlumno;
@@ -20,7 +20,7 @@ public class EducadorConfirmarRegistroDiario extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.educador_confirmar_registro_diario);
+        setContentView(R.layout.activity_pro_03_educador_confirmar_registro_diario);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -37,7 +37,7 @@ public class EducadorConfirmarRegistroDiario extends AppCompatActivity {
         btnVolverEditar = findViewById(R.id.btnVolverEditar);
         btnCancelar = findViewById(R.id.btnCancelar);
 
-        // 2. Recibir datos enviados desde EducadorFichaAlumnoRegistro
+        // 2. Recibir datos enviados desde PROEducadorFichaAlumnoRegistro
         Intent intentRecibido = getIntent();
         final String nombreAlumno = intentRecibido.getStringExtra("NOMBRE_ALUMNO");
         String siesta = intentRecibido.getStringExtra("SIESTA");
@@ -71,21 +71,21 @@ public class EducadorConfirmarRegistroDiario extends AppCompatActivity {
         btnEditarRapido.setOnClickListener(volverAEditarListener);
         btnVolverEditar.setOnClickListener(volverAEditarListener);
 
-        // 4. Cancelar -> Abre modal de confirmación de borrado (EducadorEliminarRegistro)
+        // 4. Cancelar -> Abre modal de confirmación de borrado (PROEducadorEliminarRegistro)
         btnCancelar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(EducadorConfirmarRegistroDiario.this, EducadorEliminarRegistro.class);
+                Intent intent = new Intent(PROEducadorConfirmarRegistroDiario.this, PROEducadorEliminarRegistro.class);
                 intent.putExtra("NOMBRE_ALUMNO", nombreAlumno != null ? nombreAlumno : "Lucas García");
                 startActivity(intent);
             }
         });
 
-        // 5. Confirmar y enviar -> Abre pantalla de éxito (EducadorConfirmacionVinculacion)
+        // 5. Confirmar y enviar -> Abre pantalla de éxito (PROEducadorConfirmacionVinculacion)
         btnConfirmarEnviar.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(EducadorConfirmarRegistroDiario.this, EducadorConfirmacionVinculacion.class);
+                Intent intent = new Intent(PROEducadorConfirmarRegistroDiario.this, PROEducadorConfirmacionVinculacion.class);
                 startActivity(intent);
             }
         });

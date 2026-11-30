@@ -9,7 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class CalendarioConfirmarActividad extends AppCompatActivity {
+public class PROCalendarioConfirmarActividad extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView btnEditarRapidoEvento;
@@ -23,7 +23,7 @@ public class CalendarioConfirmarActividad extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.calendario_confirmar_actividad);
+        setContentView(R.layout.activity_pro_13_calendario_confirmar_actividad);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -39,7 +39,7 @@ public class CalendarioConfirmarActividad extends AppCompatActivity {
         btnVolverEditarEvento = findViewById(R.id.btnVolverEditarEvento);
         btnCancelarConfirmarEvento = findViewById(R.id.btnCancelarConfirmarEvento);
 
-        // 2. Recibir datos enviados desde CalendarioCrearActividad
+        // 2. Recibir datos enviados desde PROCalendarioCrearActividad
         Intent intentRecibido = getIntent();
         String titulo = intentRecibido.getStringExtra("TITULO_EVENTO");
         String fecha = intentRecibido.getStringExtra("FECHA_EVENTO");
@@ -68,7 +68,7 @@ public class CalendarioConfirmarActividad extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(CalendarioConfirmarActividad.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROCalendarioConfirmarActividad.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -77,7 +77,7 @@ public class CalendarioConfirmarActividad extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(CalendarioConfirmarActividad.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROCalendarioConfirmarActividad.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -96,10 +96,10 @@ public class CalendarioConfirmarActividad extends AppCompatActivity {
         btnConfirmarGuardarEvento.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(CalendarioConfirmarActividad.this,
+                Toast.makeText(PROCalendarioConfirmarActividad.this,
                         "Evento guardado en el calendario", Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(CalendarioConfirmarActividad.this, CalendarioVistaCalendario.class);
+                Intent intent = new Intent(PROCalendarioConfirmarActividad.this, PROCalendarioVistaCalendario.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 intent.putExtra("NUEVO_EVENTO_TITULO", tituloEvento);
                 intent.putExtra("DIA_EVENTO", diaEvento);
@@ -113,11 +113,11 @@ public class CalendarioConfirmarActividad extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                Intent intent = new Intent(CalendarioConfirmarActividad.this, CalendarioEliminarActividad.class);
+                Intent intent = new Intent(PROCalendarioConfirmarActividad.this, PROCalendarioEliminarActividad.class);
                 intent.putExtra("NOMBRE_ACTIVIDAD", tituloEvento);
                 intent.putExtra("DIA_EVENTO", diaEvento);
                 startActivity(intent);
-                Toast.makeText(CalendarioConfirmarActividad.this, "Cancelando evento...", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PROCalendarioConfirmarActividad.this, "Cancelando evento...", Toast.LENGTH_SHORT).show();
             }
         });
     }

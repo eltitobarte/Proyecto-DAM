@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-public class EducadorDashboardEducador extends AppCompatActivity {
+public class PROEducadorDashboardEducador extends AppCompatActivity {
 
     // Vistas de la barra superior y tarjeta de aula
     private ImageView btnMenu, btnPerfil;
@@ -29,7 +29,7 @@ public class EducadorDashboardEducador extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.educador_dashboard_educador);
+        setContentView(R.layout.activity_pro_01_educador_dashboard_educador);
 
         // 1. Enlazar vistas del XML (ya sin ñ)
         btnMenu = findViewById(R.id.btnMenu);
@@ -57,11 +57,11 @@ public class EducadorDashboardEducador extends AppCompatActivity {
             }
         });
 
-        // 4. Botón Perfil -> Navega a UsuarioPerfilEducador
+        // 4. Botón Perfil -> Navega a PROUsuarioPerfilEducador
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(EducadorDashboardEducador.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROEducadorDashboardEducador.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -98,15 +98,15 @@ public class EducadorDashboardEducador extends AppCompatActivity {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         if (which == 0) {
-                            startActivity(new Intent(EducadorDashboardEducador.this, ComidaMenuSemanal.class));
+                            startActivity(new Intent(PROEducadorDashboardEducador.this, PROComidaMenuSemanal.class));
                         } else if (which == 1) {
-                            startActivity(new Intent(EducadorDashboardEducador.this, UsuarioPerfilEducador.class));
+                            startActivity(new Intent(PROEducadorDashboardEducador.this, PROUsuarioPerfilEducador.class));
                         } else if (which == 2) {
-                            startActivity(new Intent(EducadorDashboardEducador.this, CalendarioVistaCalendario.class));
+                            startActivity(new Intent(PROEducadorDashboardEducador.this, PROCalendarioVistaCalendario.class));
                         } else if (which == 3) {
-                            startActivity(new Intent(EducadorDashboardEducador.this, AvisoListaAviso.class));
+                            startActivity(new Intent(PROEducadorDashboardEducador.this, PROAvisoListaAviso.class));
                         } else if (which == 4) {
-                            startActivity(new Intent(EducadorDashboardEducador.this, ChatListaMensajes.class));
+                            startActivity(new Intent(PROEducadorDashboardEducador.this, PROChatListaMensajes.class));
                         }
                     }
                 })
@@ -130,7 +130,7 @@ public class EducadorDashboardEducador extends AppCompatActivity {
                             actualizarCabeceraAula();
                             cargarListaAlumnos();
 
-                            Intent intent = new Intent(EducadorDashboardEducador.this, EducadorConfirmacionVinculacion.class);
+                            Intent intent = new Intent(PROEducadorDashboardEducador.this, PROEducadorConfirmacionVinculacion.class);
                             startActivity(intent);
                         }
                     }
@@ -158,7 +158,7 @@ public class EducadorDashboardEducador extends AppCompatActivity {
             cardView.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    Intent intent = new Intent(EducadorDashboardEducador.this, EducadorFichaAlumnoRegistro.class);
+                    Intent intent = new Intent(PROEducadorDashboardEducador.this, PROEducadorFichaAlumnoRegistro.class);
                     intent.putExtra("NOMBRE_ALUMNO", nombre);
                     startActivity(intent);
                 }

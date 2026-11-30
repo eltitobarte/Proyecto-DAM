@@ -12,7 +12,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class EducadorFichaAlumnoRegistro extends AppCompatActivity {
+public class PROEducadorFichaAlumnoRegistro extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView btnVolver, tvInicialAlumno, tvNombreAlumno;
@@ -42,7 +42,7 @@ public class EducadorFichaAlumnoRegistro extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.educador_ficha_alumno_registro);
+        setContentView(R.layout.activity_pro_02_educador_ficha_alumno_registro);
 
         // 1. Enlazar vistas generales
         btnMenu = findViewById(R.id.btnMenu);
@@ -145,7 +145,7 @@ public class EducadorFichaAlumnoRegistro extends AppCompatActivity {
                 String resumenSiesta = tvEstadoSiesta.getText().toString();
                 String observaciones = etObservaciones.getText().toString().trim();
 
-                Intent intent = new Intent(EducadorFichaAlumnoRegistro.this, EducadorConfirmarRegistroDiario.class);
+                Intent intent = new Intent(PROEducadorFichaAlumnoRegistro.this, PROEducadorConfirmarRegistroDiario.class);
                 intent.putExtra("NOMBRE_ALUMNO", nombre);
                 intent.putExtra("SIESTA", resumenSiesta);
                 intent.putExtra("ALIMENTACION", resumenAlimentacion);

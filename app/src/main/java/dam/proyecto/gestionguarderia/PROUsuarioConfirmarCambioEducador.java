@@ -10,7 +10,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class UsuarioConfirmarCambioEducador extends AppCompatActivity {
+public class PROUsuarioConfirmarCambioEducador extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView tvResumenUsuario, tvResumenCorreo, tvEstadoSeguridad;
@@ -20,7 +20,7 @@ public class UsuarioConfirmarCambioEducador extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.usuario_confirmar_cambio_educador);
+        setContentView(R.layout.activity_pro_21_usuario_confirmar_cambio_educador);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -50,7 +50,7 @@ public class UsuarioConfirmarCambioEducador extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(UsuarioConfirmarCambioEducador.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROUsuarioConfirmarCambioEducador.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -59,7 +59,7 @@ public class UsuarioConfirmarCambioEducador extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(UsuarioConfirmarCambioEducador.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROUsuarioConfirmarCambioEducador.this, PROUsuarioPerfilEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -70,9 +70,9 @@ public class UsuarioConfirmarCambioEducador extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                Intent intent = new Intent(UsuarioConfirmarCambioEducador.this, UsuarioConfirmacionRegistro.class);
+                Intent intent = new Intent(PROUsuarioConfirmarCambioEducador.this, PROUsuarioConfirmacionRegistro.class);
                 startActivity(intent);
-                Toast.makeText(UsuarioConfirmarCambioEducador.this, "Contraseña actualizada correctamente", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PROUsuarioConfirmarCambioEducador.this, "Contraseña actualizada correctamente", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -88,8 +88,8 @@ public class UsuarioConfirmarCambioEducador extends AppCompatActivity {
         btnCancelarConfirmarClave.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(UsuarioConfirmarCambioEducador.this, "Cambio de contraseña cancelado", Toast.LENGTH_SHORT).show();
-                Intent intent = new Intent(UsuarioConfirmarCambioEducador.this, UsuarioPerfilEducador.class);
+                Toast.makeText(PROUsuarioConfirmarCambioEducador.this, "Cambio de contraseña cancelado", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(PROUsuarioConfirmarCambioEducador.this, PROUsuarioPerfilEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
                 finish();

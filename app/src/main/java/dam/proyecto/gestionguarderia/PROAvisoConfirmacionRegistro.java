@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AvisoConfirmacionRegistro extends AppCompatActivity {
+public class PROAvisoConfirmacionRegistro extends AppCompatActivity {
 
     private TextView tvIconoCheckAviso, tvTituloConfirmacionAviso, tvSubtituloConfirmacionAviso;
     private Handler handler;
@@ -21,7 +21,7 @@ public class AvisoConfirmacionRegistro extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.aviso_confirmacion_registro);
+        setContentView(R.layout.activity_pro_10_aviso_confirmacion_registro);
 
         // 1. Enlazar vistas del XML
         tvIconoCheckAviso = findViewById(R.id.tvIconoCheckAviso);
@@ -59,7 +59,7 @@ public class AvisoConfirmacionRegistro extends AppCompatActivity {
 
     private void volverAListaAvisos() {
 
-        Intent intent = new Intent(AvisoConfirmacionRegistro.this, AvisoListaAviso.class);
+        Intent intent = new Intent(PROAvisoConfirmacionRegistro.this, PROAvisoListaAviso.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         if (!nuevoAvisoTitulo.isEmpty()) {
             intent.putExtra("NUEVO_AVISO_TITULO", nuevoAvisoTitulo);

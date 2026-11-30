@@ -8,7 +8,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class EducadorEliminarRegistro extends AppCompatActivity {
+public class PROEducadorEliminarRegistro extends AppCompatActivity {
 
     private TextView tvMensajeEliminar;
     private Button btnEliminarCambios, btnVolverRegistro;
@@ -16,7 +16,7 @@ public class EducadorEliminarRegistro extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.educador_eliminar_registro);
+        setContentView(R.layout.activity_pro_04_educador_eliminar_registro);
 
         // 1. Enlazar vistas del XML
         tvMensajeEliminar = findViewById(R.id.tvMensajeEliminar);
@@ -33,10 +33,10 @@ public class EducadorEliminarRegistro extends AppCompatActivity {
         btnEliminarCambios.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(EducadorEliminarRegistro.this, "Cambios descartados", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PROEducadorEliminarRegistro.this, "Cambios descartados", Toast.LENGTH_SHORT).show();
 
                 // Volvemos al Dashboard principal limpiando las pantallas intermedias
-                Intent intent = new Intent(EducadorEliminarRegistro.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROEducadorEliminarRegistro.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
                 finish();

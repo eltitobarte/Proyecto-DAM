@@ -9,7 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AvisoListaAviso extends AppCompatActivity {
+public class PROAvisoListaAviso extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView tvTituloAviso1, tvTituloAviso2, tvTituloAviso3;
@@ -19,7 +19,7 @@ public class AvisoListaAviso extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.aviso_lista_aviso);
+        setContentView(R.layout.activity_pro_06_aviso_lista_aviso);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -48,7 +48,7 @@ public class AvisoListaAviso extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoListaAviso.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROAvisoListaAviso.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -57,7 +57,7 @@ public class AvisoListaAviso extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoListaAviso.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROAvisoListaAviso.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -88,15 +88,15 @@ public class AvisoListaAviso extends AppCompatActivity {
         btnNuevoAviso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoListaAviso.this, AvisoCrearAviso.class);
+                Intent intent = new Intent(PROAvisoListaAviso.this, PROAvisoCrearAviso.class);
                 startActivity(intent);
-                Toast.makeText(AvisoListaAviso.this, "Abriendo formulario de nuevo aviso...", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PROAvisoListaAviso.this, "Abriendo formulario de nuevo aviso...", Toast.LENGTH_SHORT).show();
             }
         });
     }
 
     private void abrirConfirmacionBorrar(String tituloAviso) {
-        Intent intent = new Intent(this, AvisoEliminarAviso.class);
+        Intent intent = new Intent(this, PROAvisoEliminarAviso.class);
         intent.putExtra("TITULO_AVISO", tituloAviso);
         startActivity(intent);
     }

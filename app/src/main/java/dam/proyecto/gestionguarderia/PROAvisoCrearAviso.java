@@ -12,7 +12,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AvisoCrearAviso extends AppCompatActivity {
+public class PROAvisoCrearAviso extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private EditText etTituloAviso, etDescripcionAviso;
@@ -25,7 +25,7 @@ public class AvisoCrearAviso extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.aviso_crear_aviso);
+        setContentView(R.layout.activity_pro_07_aviso_crear_aviso);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -45,7 +45,7 @@ public class AvisoCrearAviso extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoCrearAviso.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROAvisoCrearAviso.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -54,7 +54,7 @@ public class AvisoCrearAviso extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(AvisoCrearAviso.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROAvisoCrearAviso.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -89,13 +89,13 @@ public class AvisoCrearAviso extends AppCompatActivity {
                 String descripcion = etDescripcionAviso.getText().toString().trim();
 
                 if (titulo.isEmpty()) {
-                    Toast.makeText(AvisoCrearAviso.this, "Introduce un título para el aviso", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(PROAvisoCrearAviso.this, "Introduce un título para el aviso", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 String tituloConIcono = iconoNivel + "  " + titulo;
 
-                Intent intent = new Intent(AvisoCrearAviso.this, AvisoConfirmarAviso.class);
+                Intent intent = new Intent(PROAvisoCrearAviso.this, PROAvisoConfirmarAviso.class);
                 intent.putExtra("TITULO_AVISO", tituloConIcono);
                 intent.putExtra("NIVEL_AVISO", iconoNivel + " " + nivelSeleccionado);
                 intent.putExtra("DESCRIPCION_AVISO", descripcion);

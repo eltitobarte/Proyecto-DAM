@@ -9,7 +9,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class CalendarioVistaCalendario extends AppCompatActivity {
+public class PROCalendarioVistaCalendario extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private TextView tvDia15, tvDia21, tvDia24;
@@ -21,7 +21,7 @@ public class CalendarioVistaCalendario extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.calendario_vista_calendario);
+        setContentView(R.layout.activity_pro_11_calendario_vista_calendario);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -55,7 +55,7 @@ public class CalendarioVistaCalendario extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(CalendarioVistaCalendario.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROCalendarioVistaCalendario.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -64,7 +64,7 @@ public class CalendarioVistaCalendario extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(CalendarioVistaCalendario.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROCalendarioVistaCalendario.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -107,11 +107,11 @@ public class CalendarioVistaCalendario extends AppCompatActivity {
                 TextView tvPulsado = (TextView) v;
                 String tituloEvento = tvPulsado.getText().toString();
 
-                Intent intent = new Intent(CalendarioVistaCalendario.this, CalendarioEliminarActividad.class);
+                Intent intent = new Intent(PROCalendarioVistaCalendario.this, PROCalendarioEliminarActividad.class);
                 intent.putExtra("NOMBRE_ACTIVIDAD", tituloEvento);
                 intent.putExtra("DIA_EVENTO", diaSeleccionado);
                 startActivity(intent);
-                Toast.makeText(CalendarioVistaCalendario.this,
+                Toast.makeText(PROCalendarioVistaCalendario.this,
                         "Seleccionado: " + tituloEvento + " (pulsa para eliminar cuando esté creada la vista)",
                         Toast.LENGTH_SHORT).show();
             }
@@ -119,15 +119,15 @@ public class CalendarioVistaCalendario extends AppCompatActivity {
         tvNombreEvento1.setOnClickListener(eliminarEventoListener);
         tvNombreEvento2.setOnClickListener(eliminarEventoListener);
 
-        // 5. Botón + Añadir evento -> Navega a CalendarioCrearActividad
+        // 5. Botón + Añadir evento -> Navega a PROCalendarioCrearActividad
         btnAnadirEvento.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
 
-                Intent intent = new Intent(CalendarioVistaCalendario.this, CalendarioCrearActividad.class);
+                Intent intent = new Intent(PROCalendarioVistaCalendario.this, PROCalendarioCrearActividad.class);
                 intent.putExtra("DIA_EVENTO", diaSeleccionado);
                 startActivity(intent);
-                Toast.makeText(CalendarioVistaCalendario.this,
+                Toast.makeText(PROCalendarioVistaCalendario.this,
                         "Abriendo formulario para el día " + diaSeleccionado, Toast.LENGTH_SHORT).show();
             }
         });

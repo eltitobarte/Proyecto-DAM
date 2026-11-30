@@ -73,38 +73,38 @@
             android:exported="false" />
 
         <!-- Módulo Educador -->
-        <activity android:name=".EducadorDashboardEducador" android:exported="false" />
-        <activity android:name=".EducadorConfirmacionVinculacion" android:exported="false" />
-        <activity android:name=".EducadorConfirmarRegistroDiario" android:exported="false" />
-        <activity android:name=".EducadorEliminarRegistro" android:exported="false" />
-        <activity android:name=".EducadorFichaAlumnoRegistro" android:exported="false" />
+        <activity android:name=".PROEducadorDashboardEducador" android:exported="false" />
+        <activity android:name=".PROEducadorConfirmacionVinculacion" android:exported="false" />
+        <activity android:name=".PROEducadorConfirmarRegistroDiario" android:exported="false" />
+        <activity android:name=".PROEducadorEliminarRegistro" android:exported="false" />
+        <activity android:name=".PROEducadorFichaAlumnoRegistro" android:exported="false" />
 
         <!-- Módulo Usuario -->
-        <activity android:name=".UsuarioPerfilEducador" android:exported="false" />
-        <activity android:name=".UsuarioCambiarContrasenaEducador" android:exported="false" />
-        <activity android:name=".UsuarioConfirmacionRegistro" android:exported="false" />
-        <activity android:name=".UsuarioConfirmarCambioEducador" android:exported="false" />
+        <activity android:name=".PROUsuarioPerfilEducador" android:exported="false" />
+        <activity android:name=".PROUsuarioCambiarContrasenaEducador" android:exported="false" />
+        <activity android:name=".PROUsuarioConfirmacionRegistro" android:exported="false" />
+        <activity android:name=".PROUsuarioConfirmarCambioEducador" android:exported="false" />
 
         <!-- Módulo Comida -->
-        <activity android:name=".ComidaMenuSemanal" android:exported="false" />
-        <activity android:name=".ComidaCrearMenuSemanal" android:exported="false" />
-        <activity android:name=".ComidaConfirmacionMenu" android:exported="false" />
+        <activity android:name=".PROComidaMenuSemanal" android:exported="false" />
+        <activity android:name=".PROComidaCrearMenuSemanal" android:exported="false" />
+        <activity android:name=".PROComidaConfirmacionMenu" android:exported="false" />
 
         <!-- Módulo Calendario -->
-        <activity android:name=".CalendarioVistaCalendario" android:exported="false" />
-        <activity android:name=".CalendarioCrearActividad" android:exported="false" />
-        <activity android:name=".CalendarioConfirmarActividad" android:exported="false" />
-        <activity android:name=".CalendarioEliminarActividad" android:exported="false" />
+        <activity android:name=".PROCalendarioVistaCalendario" android:exported="false" />
+        <activity android:name=".PROCalendarioCrearActividad" android:exported="false" />
+        <activity android:name=".PROCalendarioConfirmarActividad" android:exported="false" />
+        <activity android:name=".PROCalendarioEliminarActividad" android:exported="false" />
 
         <!-- Módulo Avisos -->
-        <activity android:name=".AvisoListaAviso" android:exported="false" />
-        <activity android:name=".AvisoCrearAviso" android:exported="false" />
-        <activity android:name=".AvisoConfirmarAviso" android:exported="false" />
-        <activity android:name=".AvisoConfirmacionRegistro" android:exported="false" />
-        <activity android:name=".AvisoEliminarAviso" android:exported="false" />
+        <activity android:name=".PROAvisoListaAviso" android:exported="false" />
+        <activity android:name=".PROAvisoCrearAviso" android:exported="false" />
+        <activity android:name=".PROAvisoConfirmarAviso" android:exported="false" />
+        <activity android:name=".PROAvisoConfirmacionRegistro" android:exported="false" />
+        <activity android:name=".PROAvisoEliminarAviso" android:exported="false" />
 
         <!-- Módulo Chat -->
-        <activity android:name=".ChatListaMensajes" android:exported="false" />
+        <activity android:name=".PROChatListaMensajes" android:exported="false" />
 
     </application>
 

@@ -8,7 +8,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class CalendarioEliminarActividad extends AppCompatActivity {
+public class PROCalendarioEliminarActividad extends AppCompatActivity {
 
     private TextView tvIconoPapeleraEvento, tvTituloEliminarEvento, tvMensajeEliminarEvento;
     private Button btnConfirmarEliminarEvento, btnCancelarEliminarEvento;
@@ -18,7 +18,7 @@ public class CalendarioEliminarActividad extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.calendario_eliminar_actividad);
+        setContentView(R.layout.activity_pro_14_calendario_eliminar_actividad);
 
         // 1. Enlazar vistas del XML
         tvIconoPapeleraEvento = findViewById(R.id.tvIconoPapeleraEvento);
@@ -37,14 +37,14 @@ public class CalendarioEliminarActividad extends AppCompatActivity {
             );
         }
 
-        // 3. Botón Sí, eliminar evento -> Confirma borrado y regresa a CalendarioVistaCalendario
+        // 3. Botón Sí, eliminar evento -> Confirma borrado y regresa a PROCalendarioVistaCalendario
         btnConfirmarEliminarEvento.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(CalendarioEliminarActividad.this,
+                Toast.makeText(PROCalendarioEliminarActividad.this,
                         "Evento \"" + nombreActividad + "\" eliminado", Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(CalendarioEliminarActividad.this, CalendarioVistaCalendario.class);
+                Intent intent = new Intent(PROCalendarioEliminarActividad.this, PROCalendarioVistaCalendario.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
                 finish();

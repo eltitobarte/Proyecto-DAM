@@ -16,7 +16,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class UsuarioCambiarContrasenaEducador extends AppCompatActivity {
+public class PROUsuarioCambiarContrasenaEducador extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private EditText etContrasenaActual, etNuevaContrasena, etConfirmarNuevaContrasena;
@@ -36,7 +36,7 @@ public class UsuarioCambiarContrasenaEducador extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.usuario_cambiar_contrasena_educador);
+        setContentView(R.layout.activity_pro_20_usuario_cambiar_contrasena_educador);
 
         // 1. Recibir datos del usuario desde el Perfil
         nombreUsuario = getIntent().getStringExtra("NOMBRE_USUARIO");
@@ -67,7 +67,7 @@ public class UsuarioCambiarContrasenaEducador extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(UsuarioCambiarContrasenaEducador.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROUsuarioCambiarContrasenaEducador.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -122,22 +122,22 @@ public class UsuarioCambiarContrasenaEducador extends AppCompatActivity {
                 String confirmar = etConfirmarNuevaContrasena.getText().toString();
 
                 if (!requisitosCumplidos) {
-                    Toast.makeText(UsuarioCambiarContrasenaEducador.this,
+                    Toast.makeText(PROUsuarioCambiarContrasenaEducador.this,
                             "Cumple todos los requisitos de seguridad primero", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 if (!nueva.equals(confirmar)) {
-                    Toast.makeText(UsuarioCambiarContrasenaEducador.this,
+                    Toast.makeText(PROUsuarioCambiarContrasenaEducador.this,
                             "Las contraseñas nuevas no coinciden", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                Intent intent = new Intent(UsuarioCambiarContrasenaEducador.this, UsuarioConfirmarCambioEducador.class);
+                Intent intent = new Intent(PROUsuarioCambiarContrasenaEducador.this, PROUsuarioConfirmarCambioEducador.class);
                 intent.putExtra("NOMBRE_USUARIO", nombreUsuario);
                 intent.putExtra("CORREO_USUARIO", correoUsuario);
                 startActivity(intent);
-                Toast.makeText(UsuarioCambiarContrasenaEducador.this, "Contraseña válida. Pasando a confirmar...", Toast.LENGTH_SHORT).show();
+                Toast.makeText(PROUsuarioCambiarContrasenaEducador.this, "Contraseña válida. Pasando a confirmar...", Toast.LENGTH_SHORT).show();
             }
         });
 

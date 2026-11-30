@@ -10,7 +10,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class ComidaCrearMenuSemanal extends AppCompatActivity {
+public class PROComidaCrearMenuSemanal extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private RelativeLayout btnColapsarLunes, btnSelectorMartes, btnSelectorMiercoles, btnSelectorJueves, btnSelectorViernes;
@@ -27,7 +27,7 @@ public class ComidaCrearMenuSemanal extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.comida_crear_menu_semanal);
+        setContentView(R.layout.activity_pro_16_comida_crear_menu_semanal);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -53,7 +53,7 @@ public class ComidaCrearMenuSemanal extends AppCompatActivity {
             }
         }
 
-        // 2. Recibir datos si venimos de "Editar" en ComidaMenuSemanal
+        // 2. Recibir datos si venimos de "Editar" en PROComidaMenuSemanal
         Intent intentRecibido = getIntent();
         if (intentRecibido.hasExtra("AULA")) {
             aulaSeleccionada = intentRecibido.getStringExtra("AULA");
@@ -71,7 +71,7 @@ public class ComidaCrearMenuSemanal extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ComidaCrearMenuSemanal.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROComidaCrearMenuSemanal.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -80,7 +80,7 @@ public class ComidaCrearMenuSemanal extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ComidaCrearMenuSemanal.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROComidaCrearMenuSemanal.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -121,16 +121,16 @@ public class ComidaCrearMenuSemanal extends AppCompatActivity {
             }
         });
 
-        // 5. Botón Guardar día -> Guarda los cambios y vuelve a ComidaMenuSemanal con el menú actualizado
+        // 5. Botón Guardar día -> Guarda los cambios y vuelve a PROComidaMenuSemanal con el menú actualizado
         btnGuardarDia.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 guardarDatosDiaActual();
 
-                Toast.makeText(ComidaCrearMenuSemanal.this,
+                Toast.makeText(PROComidaCrearMenuSemanal.this,
                         "Menú actualizado para " + aulaSeleccionada, Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(ComidaCrearMenuSemanal.this, ComidaMenuSemanal.class);
+                Intent intent = new Intent(PROComidaCrearMenuSemanal.this, PROComidaMenuSemanal.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 intent.putExtra("AULA", aulaSeleccionada);
                 intent.putExtra("MENU_LUNES", formatearResumenDia(0));

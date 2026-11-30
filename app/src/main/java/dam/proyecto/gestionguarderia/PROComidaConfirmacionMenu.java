@@ -8,7 +8,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class ComidaConfirmacionMenu extends AppCompatActivity {
+public class PROComidaConfirmacionMenu extends AppCompatActivity {
 
     private TextView tvIconoCheckComida, tvTituloConfirmacionComida, tvSubtituloConfirmacionComida;
     private Handler handler;
@@ -17,14 +17,14 @@ public class ComidaConfirmacionMenu extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.comida_confirmacion_menu);
+        setContentView(R.layout.activity_pro_17_comida_confirmacion_menu);
 
         // 1. Enlazar vistas del XML
         tvIconoCheckComida = findViewById(R.id.tvIconoCheckComida);
         tvTituloConfirmacionComida = findViewById(R.id.tvTituloConfirmacionComida);
         tvSubtituloConfirmacionComida = findViewById(R.id.tvSubtituloConfirmacionComida);
 
-        // 2. Personalizar el texto si recibimos el aula desde ComidaMenuSemanal
+        // 2. Personalizar el texto si recibimos el aula desde PROComidaMenuSemanal
         String aula = getIntent().getStringExtra("AULA");
         if (aula != null && !aula.isEmpty()) {
             tvSubtituloConfirmacionComida.setText(
@@ -54,7 +54,7 @@ public class ComidaConfirmacionMenu extends AppCompatActivity {
     }
 
     private void volverAPantallaPrincipal() {
-        Intent intent = new Intent(ComidaConfirmacionMenu.this, EducadorDashboardEducador.class);
+        Intent intent = new Intent(PROComidaConfirmacionMenu.this, PROEducadorDashboardEducador.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
         startActivity(intent);
         finish();

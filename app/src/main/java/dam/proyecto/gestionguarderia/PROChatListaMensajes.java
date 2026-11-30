@@ -16,7 +16,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-public class ChatListaMensajes extends AppCompatActivity {
+public class PROChatListaMensajes extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
     private EditText etBuscarConversacion;
@@ -41,7 +41,7 @@ public class ChatListaMensajes extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.chat_lista_mensajes);
+        setContentView(R.layout.activity_pro_18_chat_lista_mensajes);
 
         // 1. Enlazar vistas del XML
         btnMenu = findViewById(R.id.btnMenu);
@@ -70,7 +70,7 @@ public class ChatListaMensajes extends AppCompatActivity {
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ChatListaMensajes.this, EducadorDashboardEducador.class);
+                Intent intent = new Intent(PROChatListaMensajes.this, PROEducadorDashboardEducador.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
             }
@@ -79,7 +79,7 @@ public class ChatListaMensajes extends AppCompatActivity {
         btnPerfil.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(ChatListaMensajes.this, UsuarioPerfilEducador.class);
+                Intent intent = new Intent(PROChatListaMensajes.this, PROUsuarioPerfilEducador.class);
                 startActivity(intent);
             }
         });
@@ -198,7 +198,7 @@ public class ChatListaMensajes extends AppCompatActivity {
                         if (!texto.isEmpty()) {
                             tvUltimoMensaje.setText("Tú: " + texto);
                             tvUltimoMensaje.setTextColor(Color.parseColor("#6C4AB6"));
-                            Toast.makeText(ChatListaMensajes.this, "Mensaje enviado", Toast.LENGTH_SHORT).show();
+                            Toast.makeText(PROChatListaMensajes.this, "Mensaje enviado", Toast.LENGTH_SHORT).show();
                         }
                     }
                 })

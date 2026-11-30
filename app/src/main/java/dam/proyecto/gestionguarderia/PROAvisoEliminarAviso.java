@@ -8,7 +8,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-public class AvisoEliminarAviso extends AppCompatActivity {
+public class PROAvisoEliminarAviso extends AppCompatActivity {
 
     private TextView tvIconoPapeleraAviso, tvTituloEliminarAviso, tvMensajeEliminarAviso;
     private Button btnConfirmarEliminarAviso, btnCancelarEliminarAviso;
@@ -18,7 +18,7 @@ public class AvisoEliminarAviso extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.aviso_eliminar_aviso);
+        setContentView(R.layout.activity_pro_09_aviso_eliminar_aviso);
 
         // 1. Enlazar vistas del XML
         tvIconoPapeleraAviso = findViewById(R.id.tvIconoPapeleraAviso);
@@ -41,10 +41,10 @@ public class AvisoEliminarAviso extends AppCompatActivity {
         btnConfirmarEliminarAviso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(AvisoEliminarAviso.this,
+                Toast.makeText(PROAvisoEliminarAviso.this,
                         "Aviso \"" + tituloAviso + "\" eliminado", Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(AvisoEliminarAviso.this, AvisoListaAviso.class);
+                Intent intent = new Intent(PROAvisoEliminarAviso.this, PROAvisoListaAviso.class);
                 intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
                 startActivity(intent);
                 finish();
