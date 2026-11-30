@@ -17,7 +17,7 @@
     android:layout_height="match_parent"
     android:background="@color/back_screen"
     android:fillViewport="true"
-    tools:context=".PMTAdvicesActivity">
+    tools:context=".PMTTablonActivity">
 
     <LinearLayout
         android:layout_width="match_parent"

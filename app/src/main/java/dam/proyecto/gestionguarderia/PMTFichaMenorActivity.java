@@ -21,7 +21,7 @@ import androidx.core.view.WindowInsetsCompat;
  * Lo que se escribe todavía no se guarda en ningún sitio, porque eso es parte
  * de los datos y de momento solo hacemos pantallas.
  */
-public class PMTChildDetailActivity extends AppCompatActivity {
+public class PMTFichaMenorActivity extends AppCompatActivity {
 
     private EditText etCard;
     private EditText etPediatrician;
@@ -37,7 +37,7 @@ public class PMTChildDetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_diary_02_child_detail);
+        setContentView(R.layout.activity_pmt_07_ficha_menor);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -69,7 +69,7 @@ public class PMTChildDetailActivity extends AppCompatActivity {
 
         // Barra superior
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
     }
 
     /**

@@ -11,13 +11,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 // Pantalla de inicio del perfil familia.
 // Desde aquí se llega a todo: las seis tarjetas de la rejilla y los iconos de arriba.
-public class PMTHomeActivity extends AppCompatActivity {
+public class PMTInicioActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_home_01_home);
+        setContentView(R.layout.activity_pmt_01_inicio);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -26,20 +26,20 @@ public class PMTHomeActivity extends AppCompatActivity {
 
         // --- Barra superior ---
         // TODO: el menú lateral todavía no está hecho, así que el icono no hace nada
-        findViewById(R.id.ivProfile).setOnClickListener(v -> abrir(PMTProfileActivity.class));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> abrir(PMTPerfilActivity.class));
 
         // --- Tarjeta del niño: lleva a su ficha ---
-        findViewById(R.id.cardChild).setOnClickListener(v -> abrir(PMTChildDetailActivity.class));
+        findViewById(R.id.cardChild).setOnClickListener(v -> abrir(PMTFichaMenorActivity.class));
 
         // --- Rejilla de accesos ---
-        findViewById(R.id.cardBaby).setOnClickListener(v -> abrir(PMTBabyListActivity.class));
-        findViewById(R.id.cardChat).setOnClickListener(v -> abrir(PMTChatListActivity.class));
-        findViewById(R.id.cardNotices).setOnClickListener(v -> abrir(PMTAdvicesActivity.class));
-        findViewById(R.id.cardProfile).setOnClickListener(v -> abrir(PMTProfileActivity.class));
+        findViewById(R.id.cardBaby).setOnClickListener(v -> abrir(PMTMenoresActivity.class));
+        findViewById(R.id.cardChat).setOnClickListener(v -> abrir(PMTChatListaActivity.class));
+        findViewById(R.id.cardNotices).setOnClickListener(v -> abrir(PMTTablonActivity.class));
+        findViewById(R.id.cardProfile).setOnClickListener(v -> abrir(PMTPerfilActivity.class));
 
         // Calendario y comedor ya tienen su pantalla
-        findViewById(R.id.cardCalendar).setOnClickListener(v -> abrir(PMTCalendarActivity.class));
-        findViewById(R.id.cardFood).setOnClickListener(v -> abrir(PMTFoodActivity.class));
+        findViewById(R.id.cardCalendar).setOnClickListener(v -> abrir(PMTCalendarioActivity.class));
+        findViewById(R.id.cardFood).setOnClickListener(v -> abrir(PMTComedorActivity.class));
     }
 
     // Abre otra pantalla

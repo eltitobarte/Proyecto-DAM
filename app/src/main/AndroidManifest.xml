@@ -17,7 +17,7 @@
         android:theme="@style/Theme.GestionGuarderia">
 
         <activity
-            android:name=".SplashScreen"
+            android:name=".AuthSplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -25,51 +25,51 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LoginActivity"
+            android:name=".AuthLoginActivity"
             android:exported="false" />
         <activity
-            android:name=".ForgotPasswordActivity"
+            android:name=".AuthRecuperarActivity"
             android:exported="false" />
         <activity
-            android:name=".EmailSentActivity"
+            android:name=".AuthEmailEnviadoActivity"
             android:exported="false" />
 
         <!-- Perfil familia: navegación principal -->
         <activity
-            android:name=".PMTHomeActivity"
+            android:name=".PMTInicioActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTBabyListActivity"
+            android:name=".PMTMenoresActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTChatListActivity"
+            android:name=".PMTChatListaActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTAdvicesActivity"
+            android:name=".PMTTablonActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTProfileActivity"
+            android:name=".PMTPerfilActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTCalendarActivity"
+            android:name=".PMTCalendarioActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTFoodActivity"
+            android:name=".PMTComedorActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTChildDetailActivity"
+            android:name=".PMTFichaMenorActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTChatDetailActivity"
+            android:name=".PMTChatDetalleActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTHealthActivity"
+            android:name=".PMTSaludActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTPasswordActivity"
+            android:name=".PMTCambiarContrasenaActivity"
             android:exported="false" />
         <activity
-            android:name=".PMTDiaryActivity"
+            android:name=".PMTDiarioActivity"
             android:exported="false" />
 
         <!-- Módulo Educador -->

@@ -22,7 +22,7 @@ import androidx.core.view.WindowInsetsCompat;
  * una burbuja nueva abajo, pero no se envía a ningún sitio.
  * Las fotos, el código y el micro son solo decorativos por ahora.
  */
-public class PMTChatDetailActivity extends AppCompatActivity {
+public class PMTChatDetalleActivity extends AppCompatActivity {
 
     private LinearLayout listaMensajes;
     private ScrollView scrollMensajes;
@@ -32,7 +32,7 @@ public class PMTChatDetailActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_chat_02_detail);
+        setContentView(R.layout.activity_pmt_04_chat_detalle);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -50,7 +50,7 @@ public class PMTChatDetailActivity extends AppCompatActivity {
 
         // Barra superior: la flecha y el menú vuelven atrás, el muñeco va al perfil
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
     }
 
     /**

@@ -17,7 +17,7 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import dam.proyecto.gestionguarderia.services.ConfigApp;
 
-public class LoginActivity extends AppCompatActivity {
+public class AuthLoginActivity extends AppCompatActivity {
 
     private TextInputLayout tilUser;
     private TextInputLayout tilPassword;
@@ -48,7 +48,7 @@ public class LoginActivity extends AppCompatActivity {
         TextView tvForgot = findViewById(R.id.tvForgot);
 
         tvForgot.setOnClickListener(v -> {
-            Intent forgot = new Intent(LoginActivity.this, ForgotPasswordActivity.class);
+            Intent forgot = new Intent(AuthLoginActivity.this, AuthRecuperarActivity.class);
             startActivity(forgot);
         });
 
@@ -92,7 +92,7 @@ public class LoginActivity extends AppCompatActivity {
         config.setUser(usuario);
         config.setRole("FAMILY");
 
-        Intent home = new Intent(this, PMTHomeActivity.class);
+        Intent home = new Intent(this, PMTInicioActivity.class);
         startActivity(home);
         finish();
     }

@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
  * pero el menú que sale es el fijo del diseño. Cuando haya datos reales se cargará ahí.
  * TODO: pedir el menú del mes a los datos del centro y rellenar la tarjeta.
  */
-public class PMTFoodActivity extends AppCompatActivity {
+public class PMTComedorActivity extends AppCompatActivity {
 
     // Nombres de los meses para la cabecera
     private final String[] meses = {
@@ -33,7 +33,7 @@ public class PMTFoodActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_diary_04_food);
+        setContentView(R.layout.activity_pmt_09_comedor);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -55,7 +55,7 @@ public class PMTFoodActivity extends AppCompatActivity {
 
         // Barra superior
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
     }
 
     /**

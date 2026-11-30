@@ -15,13 +15,13 @@ import dam.proyecto.gestionguarderia.services.ConfigApp;
 
 // Perfil del usuario de familia.
 // Aquí están los menores, la salud, la seguridad y el cierre de sesión.
-public class PMTProfileActivity extends AppCompatActivity {
+public class PMTPerfilActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_profile_01_profile);
+        setContentView(R.layout.activity_pmt_11_perfil);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -32,24 +32,24 @@ public class PMTProfileActivity extends AppCompatActivity {
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
 
         // Menores: lleva al listado de niños
-        findViewById(R.id.cardMinors).setOnClickListener(v -> startActivity(new Intent(this, PMTBabyListActivity.class)));
-        findViewById(R.id.rowChild1).setOnClickListener(v -> startActivity(new Intent(this, PMTBabyListActivity.class)));
-        findViewById(R.id.rowChild2).setOnClickListener(v -> startActivity(new Intent(this, PMTBabyListActivity.class)));
+        findViewById(R.id.cardMinors).setOnClickListener(v -> startActivity(new Intent(this, PMTMenoresActivity.class)));
+        findViewById(R.id.rowChild1).setOnClickListener(v -> startActivity(new Intent(this, PMTMenoresActivity.class)));
+        findViewById(R.id.rowChild2).setOnClickListener(v -> startActivity(new Intent(this, PMTMenoresActivity.class)));
 
         // Salud y contraseña ya tienen su pantalla
-        findViewById(R.id.cardHealth).setOnClickListener(v -> startActivity(new Intent(this, PMTHealthActivity.class)));
-        findViewById(R.id.cardSecurity).setOnClickListener(v -> startActivity(new Intent(this, PMTPasswordActivity.class)));
-        findViewById(R.id.btnChangePassword).setOnClickListener(v -> startActivity(new Intent(this, PMTPasswordActivity.class)));
+        findViewById(R.id.cardHealth).setOnClickListener(v -> startActivity(new Intent(this, PMTSaludActivity.class)));
+        findViewById(R.id.cardSecurity).setOnClickListener(v -> startActivity(new Intent(this, PMTCambiarContrasenaActivity.class)));
+        findViewById(R.id.btnChangePassword).setOnClickListener(v -> startActivity(new Intent(this, PMTCambiarContrasenaActivity.class)));
 
         // Cierre de sesión: primero preguntamos con el diálogo del diseño
         findViewById(R.id.btnLogout).setOnClickListener(v -> preguntarCerrarSesion());
     }
 
     // Saca el diálogo de "¿seguro que quieres cerrar sesión?".
-    // El diseño ya estaba hecho (activity_profile_03_logout_confirm), así que lo usamos tal cual.
+    // El diseño ya estaba hecho (dialog_pmt_cerrar_sesion), así que lo usamos tal cual.
     private void preguntarCerrarSesion() {
         Dialog dialogo = new Dialog(this);
-        dialogo.setContentView(R.layout.activity_profile_03_logout_confirm);
+        dialogo.setContentView(R.layout.dialog_pmt_cerrar_sesion);
 
         // Ojo: sin esto el diálogo sale muy estrecho y se cortan los botones.
         // Le decimos que ocupe el ancho de la pantalla y le quitamos el fondo,
@@ -78,7 +78,7 @@ public class PMTProfileActivity extends AppCompatActivity {
         config.setRole("GUEST");
         config.setUserId(0);
 
-        Intent login = new Intent(this, LoginActivity.class);
+        Intent login = new Intent(this, AuthLoginActivity.class);
         login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(login);
         finish();

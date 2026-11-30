@@ -18,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 // Pantalla de seguridad de la cuenta: cambiar la contraseña.
 // Los cuatro requisitos se van marcando solos según se escribe, y el botón de
 // actualizar solo se activa cuando la nueva contraseña está bien y coincide.
-public class PMTPasswordActivity extends AppCompatActivity {
+public class PMTCambiarContrasenaActivity extends AppCompatActivity {
 
     private EditText etCurrent;
     private EditText etNew;
@@ -36,7 +36,7 @@ public class PMTPasswordActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_profile_02_change_password);
+        setContentView(R.layout.activity_pmt_12_cambiar_contrasena);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -83,7 +83,7 @@ public class PMTPasswordActivity extends AppCompatActivity {
 
         // Barra superior
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
     }
 
     // Pone o quita el puntito de la contraseña en los tres campos

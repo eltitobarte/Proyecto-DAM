@@ -16,13 +16,13 @@ import java.util.List;
 
 // Listado de conversaciones del chat.
 // Como el listado de menores, ahora la lista la pinta un adaptador.
-public class PMTChatListActivity extends AppCompatActivity {
+public class PMTChatListaActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_chat_01_list);
+        setContentView(R.layout.activity_pmt_03_chat_lista);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -30,7 +30,7 @@ public class PMTChatListActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
 
         List<Conversacion> conversaciones = datosDeEjemplo();
 
@@ -49,6 +49,6 @@ public class PMTChatListActivity extends AppCompatActivity {
     }
 
     private void abrirConversacion() {
-        startActivity(new Intent(this, PMTChatDetailActivity.class));
+        startActivity(new Intent(this, PMTChatDetalleActivity.class));
     }
 }

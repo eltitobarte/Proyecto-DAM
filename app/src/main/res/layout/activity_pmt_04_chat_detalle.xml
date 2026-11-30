@@ -17,7 +17,7 @@
     android:background="@color/back_screen"
     android:orientation="vertical"
     android:paddingTop="8dp"
-    tools:context=".PMTChatDetailActivity">
+    tools:context=".PMTChatDetalleActivity">
 
     <!-- ===================== 1. BARRA SUPERIOR ===================== -->
     <LinearLayout

@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 // Ficha médica del menor: se elige la categoría (alergia, intolerancia,
 // medicación u observación) y se escribe el ingrediente y el protocolo.
 // Como el resto de pantallas, de momento no guarda nada.
-public class PMTHealthActivity extends AppCompatActivity {
+public class PMTSaludActivity extends AppCompatActivity {
 
     // Los cuatro circulitos de las categorías y sus textos, para pintarlos
     private View[] radios = new View[4];
@@ -29,7 +29,7 @@ public class PMTHealthActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_diary_05_health);
+        setContentView(R.layout.activity_pmt_10_salud);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -64,7 +64,7 @@ public class PMTHealthActivity extends AppCompatActivity {
 
         // Barra superior
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
 
         // Empezamos con la primera marcada
         elegirCategoria(elegida);

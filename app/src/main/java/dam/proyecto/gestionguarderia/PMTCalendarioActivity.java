@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
  * De momento no hay eventos guardados, así que solo avisamos del día que se toca.
  * TODO: cuando existan datos de eventos, cargarlos aquí y escribir los del día.
  */
-public class PMTCalendarActivity extends AppCompatActivity {
+public class PMTCalendarioActivity extends AppCompatActivity {
 
     // Texto que hay dentro de la tarjeta de eventos
     private TextView tvEventos;
@@ -25,7 +25,7 @@ public class PMTCalendarActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_diary_03_calendar);
+        setContentView(R.layout.activity_pmt_08_calendario);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -44,6 +44,6 @@ public class PMTCalendarActivity extends AppCompatActivity {
 
         // Barra superior: el menú vuelve atrás y el muñeco lleva al perfil
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
     }
 }

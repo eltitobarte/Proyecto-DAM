@@ -10,13 +10,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class EmailSentActivity extends AppCompatActivity {
+public class AuthEmailEnviadoActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_auth_03_email_sent);
+        setContentView(R.layout.activity_auth_03_email_enviado);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -27,7 +27,7 @@ public class EmailSentActivity extends AppCompatActivity {
         new Handler().postDelayed(new Runnable() {
             @Override
             public void run() {
-                Intent login = new Intent(EmailSentActivity.this, LoginActivity.class);
+                Intent login = new Intent(AuthEmailEnviadoActivity.this, AuthLoginActivity.class);
                 startActivity(login);
                 finish();
             }

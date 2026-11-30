@@ -17,13 +17,13 @@ import java.util.List;
 // Listado de menores (Baby).
 // La lista es un RecyclerView: las filas ya no están escritas en el layout,
 // las crea el adaptador a partir de los datos de ejemplo de abajo.
-public class PMTBabyListActivity extends AppCompatActivity {
+public class PMTMenoresActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_baby_01_list);
+        setContentView(R.layout.activity_pmt_02_menores);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -32,7 +32,7 @@ public class PMTBabyListActivity extends AppCompatActivity {
 
         // Arriba: el menú hace de "volver" y el muñeco lleva al perfil
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
 
         // Preparamos la lista de menores con datos de ejemplo
         List<Menor> menores = datosDeEjemplo();
@@ -53,7 +53,7 @@ public class PMTBabyListActivity extends AppCompatActivity {
 
     // Abre el diario del niño, mandándole su nombre
     private void abrirDiario(Menor menor) {
-        Intent intent = new Intent(this, PMTDiaryActivity.class);
+        Intent intent = new Intent(this, PMTDiarioActivity.class);
         intent.putExtra("nombre", menor.nombre);
         startActivity(intent);
     }

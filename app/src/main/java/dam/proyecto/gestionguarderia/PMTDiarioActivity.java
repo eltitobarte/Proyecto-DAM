@@ -13,13 +13,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 // Diario del niño: lo que ha hecho durante el día (ánimo, comida, siesta...).
 // El nombre del niño llega desde el listado de menores con un extra del Intent.
-public class PMTDiaryActivity extends AppCompatActivity {
+public class PMTDiarioActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_diary_01_diary);
+        setContentView(R.layout.activity_pmt_06_diario);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -34,12 +34,12 @@ public class PMTDiaryActivity extends AppCompatActivity {
         }
 
         // El avatar lleva a la ficha del menor
-        findViewById(R.id.ivAvatar).setOnClickListener(v -> startActivity(new Intent(this, PMTChildDetailActivity.class)));
+        findViewById(R.id.ivAvatar).setOnClickListener(v -> startActivity(new Intent(this, PMTFichaMenorActivity.class)));
 
         // Las tarjetas que ya tienen pantalla
-        findViewById(R.id.cardFood).setOnClickListener(v -> startActivity(new Intent(this, PMTFoodActivity.class)));
-        findViewById(R.id.cardHealth).setOnClickListener(v -> startActivity(new Intent(this, PMTHealthActivity.class)));
-        findViewById(R.id.cardNotifications).setOnClickListener(v -> startActivity(new Intent(this, PMTAdvicesActivity.class)));
+        findViewById(R.id.cardFood).setOnClickListener(v -> startActivity(new Intent(this, PMTComedorActivity.class)));
+        findViewById(R.id.cardHealth).setOnClickListener(v -> startActivity(new Intent(this, PMTSaludActivity.class)));
+        findViewById(R.id.cardNotifications).setOnClickListener(v -> startActivity(new Intent(this, PMTTablonActivity.class)));
 
         // Estas todavía no: son solo informativas
         findViewById(R.id.cardStatus).setOnClickListener(v -> avisoProximamente());
@@ -48,7 +48,7 @@ public class PMTDiaryActivity extends AppCompatActivity {
 
         // Barra superior
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
-        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTProfileActivity.class)));
+        findViewById(R.id.ivProfile).setOnClickListener(v -> startActivity(new Intent(this, PMTPerfilActivity.class)));
     }
 
     private void avisoProximamente() {
