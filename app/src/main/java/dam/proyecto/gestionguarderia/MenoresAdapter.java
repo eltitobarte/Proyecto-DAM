@@ -38,7 +38,14 @@ public class MenoresAdapter extends RecyclerView.Adapter<MenoresAdapter.MiHolder
     public void onBindViewHolder(@NonNull MiHolder holder, int posicion) {
         Menor menor = menores.get(posicion);
 
-        holder.tvNombre.setText(menor.nombre);
+        // El nombre siempre se ve. Si además sabemos el aula, la pegamos detrás
+        // con un punto en medio: "Lucía · Baby 1".
+        String texto = menor.nombre;
+        if (menor.aula != null && !menor.aula.trim().isEmpty()) {
+            texto = texto + " · " + menor.aula;
+        }
+        holder.tvNombre.setText(texto);
+
         holder.itemView.setOnClickListener(v -> alPulsar.alPulsar(menor));
     }
 

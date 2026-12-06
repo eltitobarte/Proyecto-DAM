@@ -221,4 +221,15 @@
     <string name="cd_notices">Avisos</string>
     <string name="cd_calendar">Calendario</string>
     <string name="cd_food">Comida</string>
+
+    <!-- Conexión con la API -->
+    <string name="error_conexion">No se pudo conectar con el servidor. Revisa tu conexión.</string>
+    <string name="error_generico">Ha ocurrido un error. Inténtalo de nuevo.</string>
+    <string name="login_error_credenciales">Usuario o contraseña incorrectos</string>
+    <string name="forgot_enviado">Si el correo existe, recibirás un enlace.</string>
+    <string name="profile_account_title">Mi cuenta</string>
+    <string name="profile_account_empty">Sin datos</string>
+    <string name="tablon_empty">No hay avisos por ahora.</string>
+    <string name="menores_empty">No hay menores.</string>
+    <string name="ficha_sin_datos">No se han podido cargar los datos.</string>
 </resources>

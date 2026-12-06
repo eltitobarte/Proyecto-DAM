@@ -1,0 +1,12 @@
+package dam.proyecto.gestionguarderia.services.responses;
+
+// Un alumno (menor), tal como lo devuelve la API.
+public class AlumnoApi {
+
+    public int id;
+    public String nombre;
+    public String apellidos;
+    public String fechaNacimiento;
+    public boolean activo;
+    public AulaApi aula;
+}

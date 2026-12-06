@@ -101,6 +101,7 @@
                 android:paddingBottom="16dp">
 
                 <TextView
+                    android:id="@+id/tvCriticalDate"
                     android:layout_width="match_parent"
                     android:layout_height="16dp"
                     android:gravity="end"
@@ -156,6 +157,7 @@
                 android:paddingBottom="16dp">
 
                 <TextView
+                    android:id="@+id/tvWarningDate"
                     android:layout_width="match_parent"
                     android:layout_height="16dp"
                     android:gravity="end"
@@ -211,6 +213,7 @@
                 android:paddingBottom="16dp">
 
                 <TextView
+                    android:id="@+id/tvReminderDate"
                     android:layout_width="match_parent"
                     android:layout_height="16dp"
                     android:gravity="end"
