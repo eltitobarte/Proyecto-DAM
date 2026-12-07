@@ -111,6 +111,21 @@
                     android:text="@string/profile_account_empty"
                     android:textColor="@color/grey"
                     android:textSize="13sp" />
+
+                <!-- Botón para editar nombre, apellidos y correo.
+                     Abre el diálogo dialog_editar_perfil. -->
+                <TextView
+                    android:id="@+id/btnEditProfile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_button_outline"
+                    android:gravity="center"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="@string/perfil_boton_editar"
+                    android:textColor="@color/tertiary"
+                    android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

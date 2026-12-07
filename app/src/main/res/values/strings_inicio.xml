@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos propios de la pantalla de INICIO.
+    El badge de avisos enseña solo el número, así que aquí solo hace falta
+    la descripción para los lectores de pantalla.
+-->
+<resources>
+    <string name="inicio_badge_no_leidos_cd">Avisos sin leer</string>
+</resources>

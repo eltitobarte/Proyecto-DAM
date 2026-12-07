@@ -3,11 +3,15 @@ package dam.proyecto.gestionguarderia;
 import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -52,6 +56,9 @@ public class PMTPerfilActivity extends AppCompatActivity {
 
         // El icono de menú vuelve atrás; el del muñeco no hace nada porque ya estamos en el perfil
         findViewById(R.id.ivBack).setOnClickListener(v -> finish());
+
+        // Botón "Editar perfil": abre el diálogo para cambiar nombre, apellidos y correo
+        findViewById(R.id.btnEditProfile).setOnClickListener(v -> abrirEditarPerfil());
 
         // Menores: lleva al listado de niños
         findViewById(R.id.cardMinors).setOnClickListener(v -> startActivity(new Intent(this, PMTMenoresActivity.class)));
@@ -146,6 +153,125 @@ public class PMTPerfilActivity extends AppCompatActivity {
         tvAccountEmail.setText(correo == null ? "" : correo);
     }
 
+    // Abre el diálogo para editar los datos de la cuenta.
+    // Usamos un AlertDialog con un diseño propio (dialog_editar_perfil).
+    private void abrirEditarPerfil() {
+        final int id = config.getUserId();
+
+        if (id == 0) {
+            // Sin id no se puede actualizar nada en el servidor
+            Toast.makeText(this, R.string.perfil_sin_sesion, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        // Inflamos el diseño nuevo del diálogo
+        final View vista = getLayoutInflater().inflate(R.layout.dialog_editar_perfil, null);
+        final AlertDialog dialogo = new AlertDialog.Builder(this).setView(vista).create();
+
+        // Buscamos los tres campos y el botón de guardar dentro del diálogo
+        final EditText etNombre = vista.findViewById(R.id.etNombre);
+        final EditText etApellidos = vista.findViewById(R.id.etApellidos);
+        final EditText etCorreo = vista.findViewById(R.id.etCorreo);
+        final TextView btnGuardar = vista.findViewById(R.id.btnPerfilGuardar);
+
+        // Rellenamos los campos con lo que ya tenemos guardado en la sesión
+        etNombre.setText(config.getUserName());
+        etApellidos.setText(config.getUserSurname());
+        etCorreo.setText(config.getUserEmail());
+
+        // Cancelar: solo cierra el diálogo
+        vista.findViewById(R.id.btnPerfilCancelar).setOnClickListener(v -> dialogo.dismiss());
+
+        // Guardar: primero valida y luego manda el PATCH
+        btnGuardar.setOnClickListener(v ->
+                guardarPerfil(id, dialogo, etNombre, etApellidos, etCorreo, btnGuardar));
+
+        dialogo.show();
+    }
+
+    // Valida los campos y manda PATCH /api/usuarios/{id} con los tres datos.
+    private void guardarPerfil(int id, final AlertDialog dialogo,
+                               final EditText etNombre, final EditText etApellidos,
+                               final EditText etCorreo, final TextView btnGuardar) {
+
+        final String nombre = etNombre.getText().toString().trim();
+        final String apellidos = etApellidos.getText().toString().trim();
+        final String correo = etCorreo.getText().toString().trim();
+
+        // Validaciones sencillas: nada de expresiones regulares complicadas
+        boolean correcto = true;
+
+        if (TextUtils.isEmpty(nombre)) {
+            etNombre.setError(getString(R.string.perfil_error_nombre_vacio));
+            correcto = false;
+        }
+        if (TextUtils.isEmpty(apellidos)) {
+            etApellidos.setError(getString(R.string.perfil_error_apellidos_vacio));
+            correcto = false;
+        }
+        if (TextUtils.isEmpty(correo)) {
+            etCorreo.setError(getString(R.string.perfil_error_correo_vacio));
+            correcto = false;
+        } else if (!correo.contains("@")) {
+            etCorreo.setError(getString(R.string.perfil_error_correo_formato));
+            correcto = false;
+        }
+
+        // Si algo está mal, no seguimos
+        if (!correcto) {
+            return;
+        }
+
+        // Mientras el servidor responde, el botón no se puede volver a pulsar
+        btnGuardar.setEnabled(false);
+
+        // Cuerpo del PATCH con los mismos nombres que espera el servidor
+        CuerpoActualizarUsuario cuerpo = new CuerpoActualizarUsuario(nombre, apellidos, correo);
+
+        api.patchAsync("/api/usuarios/" + id, cuerpo, UsuarioApi.class, new ApiService.Callback<UsuarioApi>() {
+
+            @Override
+            public void onSuccess(UsuarioApi usuario) {
+                // Si el servidor devuelve el usuario, usamos sus datos;
+                // si no, lo que el usuario acababa de escribir
+                String nombreFinal = (usuario != null && usuario.nombre != null) ? usuario.nombre : nombre;
+                String apellidosFinal = (usuario != null && usuario.apellidos != null) ? usuario.apellidos : apellidos;
+                String correoFinal = (usuario != null && usuario.correoElectronico != null) ? usuario.correoElectronico : correo;
+
+                // Refrescamos la tarjeta de la pantalla
+                tvAccountName.setText((nombreFinal + " " + apellidosFinal).trim());
+                tvAccountEmail.setText(correoFinal);
+
+                // Y dejamos la sesión local al día
+                config.setUserName(nombreFinal);
+                config.setUserSurname(apellidosFinal);
+                config.setUserEmail(correoFinal);
+
+                // Cerramos el diálogo y avisamos
+                dialogo.dismiss();
+                Toast.makeText(PMTPerfilActivity.this, R.string.perfil_guardado, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onError(ApiService.ApiException error) {
+                // Volvemos a activar el botón para poder reintentar
+                btnGuardar.setEnabled(true);
+
+                if (error.getStatusCode() == 409) {
+                    // El servidor dice que ese correo ya está registrado
+                    Toast.makeText(PMTPerfilActivity.this, R.string.perfil_error_correo_en_uso, Toast.LENGTH_LONG).show();
+                } else if (error.getStatusCode() == 400) {
+                    // El servidor ha rechazado los datos
+                    Toast.makeText(PMTPerfilActivity.this, R.string.perfil_error_revisa_datos, Toast.LENGTH_LONG).show();
+                } else if (error.isNetworkError()) {
+                    Toast.makeText(PMTPerfilActivity.this, R.string.error_conexion, Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(PMTPerfilActivity.this, R.string.error_generico, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+    }
+
     // Saca el diálogo de "¿seguro que quieres cerrar sesión?".
     // El diseño ya estaba hecho (dialog_pmt_cerrar_sesion), así que lo usamos tal cual.
     private void preguntarCerrarSesion() {
@@ -186,6 +312,20 @@ public class PMTPerfilActivity extends AppCompatActivity {
         login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(login);
         finish();
+    }
+
+    // Cuerpo que se manda al servidor en el PATCH /api/usuarios/{id}.
+    // Los nombres de los campos tienen que coincidir con el contrato.
+    private static class CuerpoActualizarUsuario {
+        String nombre;
+        String apellidos;
+        String correoElectronico;
+
+        CuerpoActualizarUsuario(String nombre, String apellidos, String correoElectronico) {
+            this.nombre = nombre;
+            this.apellidos = apellidos;
+            this.correoElectronico = correoElectronico;
+        }
     }
 
     // Al cerrar la pantalla apagamos el hilo que usa el cliente HTTP

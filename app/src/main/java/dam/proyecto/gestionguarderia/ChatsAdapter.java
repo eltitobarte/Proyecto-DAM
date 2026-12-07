@@ -12,7 +12,7 @@ import java.util.List;
 
 // Adaptador de la lista de conversaciones.
 // Igual que el de menores, pero cada fila es item_chat.xml y además
-// enciende o apaga el puntito de "sin leer".
+// pinta el último mensaje y enciende o apaga el puntito de "sin leer".
 public class ChatsAdapter extends RecyclerView.Adapter<ChatsAdapter.MiHolder> {
 
     public interface AlPulsarChat {
@@ -40,8 +40,11 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsAdapter.MiHolder> {
 
         holder.tvNombre.setText(conversacion.nombre);
 
+        // Debajo del nombre va el último mensaje de la conversación
+        holder.tvUltimoMensaje.setText(conversacion.ultimoMensaje);
+
         // Si no hay mensajes sin leer, el puntito se oculta
-        if (conversacion.sinLeer) {
+        if (conversacion.tieneNoLeidos()) {
             holder.puntoNoLeido.setVisibility(View.VISIBLE);
         } else {
             holder.puntoNoLeido.setVisibility(View.INVISIBLE);
@@ -58,11 +61,13 @@ public class ChatsAdapter extends RecyclerView.Adapter<ChatsAdapter.MiHolder> {
     public static class MiHolder extends RecyclerView.ViewHolder {
 
         TextView tvNombre;
+        TextView tvUltimoMensaje;
         View puntoNoLeido;
 
         public MiHolder(@NonNull View fila) {
             super(fila);
             tvNombre = fila.findViewById(R.id.tvNombre);
+            tvUltimoMensaje = fila.findViewById(R.id.tvUltimoMensaje);
             puntoNoLeido = fila.findViewById(R.id.puntoNoLeido);
         }
     }

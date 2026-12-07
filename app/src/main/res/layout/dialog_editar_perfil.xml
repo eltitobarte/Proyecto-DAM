@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Diálogo para editar los datos de la cuenta.
+
+    Contiene:
+      - Título.
+      - Nombre, apellidos y correo electrónico.
+      - Botones de Cancelar y Guardar.
+
+    No lleva tarjeta blanca: el fondo redondeado lo pone el propio AlertDialog.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/perfil_editar_titulo"
+        android:textColor="@color/tertiary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- Nombre -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/perfil_campo_nombre"
+        android:textColor="@color/grey"
+        android:textSize="11sp" />
+
+    <EditText
+        android:id="@+id/etNombre"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_field_box"
+        android:inputType="textPersonName"
+        android:maxLines="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textColor="@color/tertiary"
+        android:textSize="13sp" />
+
+    <!-- Apellidos -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/perfil_campo_apellidos"
+        android:textColor="@color/grey"
+        android:textSize="11sp" />
+
+    <EditText
+        android:id="@+id/etApellidos"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_field_box"
+        android:inputType="textPersonName"
+        android:maxLines="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textColor="@color/tertiary"
+        android:textSize="13sp" />
+
+    <!-- Correo -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/perfil_campo_correo"
+        android:textColor="@color/grey"
+        android:textSize="11sp" />
+
+    <EditText
+        android:id="@+id/etCorreo"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_field_box"
+        android:inputType="textEmailAddress"
+        android:maxLines="1"
+        android:paddingStart="14dp"
+        android:paddingEnd="14dp"
+        android:textColor="@color/tertiary"
+        android:textSize="13sp" />
+
+    <!-- Botones -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="18dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/btnPerfilCancelar"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/perfil_cancelar"
+            android:textColor="@color/tertiary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/btnPerfilGuardar"
+            android:layout_width="164dp"
+            android:layout_height="46dp"
+            android:background="@drawable/bg_button_primary"
+            android:gravity="center"
+            android:text="@string/perfil_guardar"
+            android:textColor="@color/tertiary"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

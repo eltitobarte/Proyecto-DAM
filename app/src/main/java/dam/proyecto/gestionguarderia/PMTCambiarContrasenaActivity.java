@@ -15,6 +15,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import dam.proyecto.gestionguarderia.services.ApiService;
+import dam.proyecto.gestionguarderia.services.ConfigApp;
+import dam.proyecto.gestionguarderia.services.responses.RespuestaMensaje;
+
 // Pantalla de seguridad de la cuenta: cambiar la contraseña.
 // Los cuatro requisitos se van marcando solos según se escribe, y el botón de
 // actualizar solo se activa cuando la nueva contraseña está bien y coincide.
@@ -32,6 +39,9 @@ public class PMTCambiarContrasenaActivity extends AppCompatActivity {
     // Para saber si estamos mostrando la contraseña o no
     private boolean mostrando = false;
 
+    // Cliente HTTP (se apaga en onDestroy)
+    private ApiService api;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -42,6 +52,8 @@ public class PMTCambiarContrasenaActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        api = new ApiService();
 
         etCurrent = findViewById(R.id.etCurrent);
         etNew = findViewById(R.id.etNew);
@@ -138,10 +150,63 @@ public class PMTCambiarContrasenaActivity extends AppCompatActivity {
         }
     }
 
-    // De momento no se cambia de verdad, solo avisamos y salimos
-    // TODO: cuando exista la conexión, aquí se manda la contraseña nueva al servidor
+    // Manda la contraseña nueva a la API. La actual no se comprueba en el
+    // servidor, pero la pedimos igualmente en la pantalla.
     private void actualizar() {
-        Toast.makeText(this, R.string.password_updated, Toast.LENGTH_SHORT).show();
-        finish();
+        String actual = etCurrent.getText().toString();
+        if (actual.isEmpty()) {
+            Toast.makeText(this, R.string.password_need_current, Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        int usuarioId = new ConfigApp(this).getUserId();
+        if (usuarioId == 0) {
+            // Sin sesión no sabemos a quién cambiarle la contraseña
+            Toast.makeText(this, R.string.error_generico, Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        String nueva = etNew.getText().toString();
+
+        // Cuerpo del PATCH: solo el campo que cambia
+        Map<String, String> cuerpo = new LinkedHashMap<>();
+        cuerpo.put("contrasenya", nueva);
+
+        String ruta = "/api/usuarios/" + usuarioId;
+
+        // Mientras se envía, el botón no se puede volver a pulsar
+        btnUpdate.setEnabled(false);
+        btnUpdate.setAlpha(0.5f);
+
+        api.patchAsync(ruta, cuerpo, RespuestaMensaje.class, new ApiService.Callback<RespuestaMensaje>() {
+
+            @Override
+            public void onSuccess(RespuestaMensaje datos) {
+                Toast.makeText(PMTCambiarContrasenaActivity.this, R.string.password_updated, Toast.LENGTH_SHORT).show();
+                finish();
+            }
+
+            @Override
+            public void onError(ApiService.ApiException error) {
+                // El botón vuelve a su estado normal (según los requisitos)
+                comprobarRequisitos();
+
+                if (error.isNetworkError()) {
+                    Toast.makeText(PMTCambiarContrasenaActivity.this, R.string.error_conexion, Toast.LENGTH_LONG).show();
+                } else if (error.getStatusCode() == 400) {
+                    Toast.makeText(PMTCambiarContrasenaActivity.this, R.string.password_error_requisitos, Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(PMTCambiarContrasenaActivity.this, R.string.error_generico, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (api != null) {
+            api.shutdown();
+        }
     }
 }

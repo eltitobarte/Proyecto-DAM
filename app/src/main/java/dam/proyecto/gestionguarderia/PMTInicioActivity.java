@@ -14,6 +14,7 @@ import androidx.core.view.WindowInsetsCompat;
 import dam.proyecto.gestionguarderia.services.ApiService;
 import dam.proyecto.gestionguarderia.services.ConfigApp;
 import dam.proyecto.gestionguarderia.services.responses.AlumnoApi;
+import dam.proyecto.gestionguarderia.services.responses.NotificacionesResumenApi;
 import dam.proyecto.gestionguarderia.services.responses.RespuestaTutorAlumnos;
 
 // Pantalla de inicio del perfil familia.
@@ -28,6 +29,10 @@ public class PMTInicioActivity extends AppCompatActivity {
     private TextView tvChildInitial;
     private TextView tvChildName;
     private TextView tvChildClass;
+
+    // Círculo rojo con el número de avisos sin leer.
+    // Solo se ve si la API dice que hay alguno pendiente.
+    private TextView tvBadgeNotices;
 
     // Id del primer niño que trae la API. Empieza en 0 porque todavía no lo sabemos.
     // Se usa para saber qué ficha abrir al pulsar la tarjeta.
@@ -52,6 +57,9 @@ public class PMTInicioActivity extends AppCompatActivity {
         tvChildName = findViewById(R.id.tvChildName);
         tvChildClass = findViewById(R.id.tvChildClass);
 
+        // Badge de avisos sin leer (empieza oculto en el layout)
+        tvBadgeNotices = findViewById(R.id.tvBadgeNotices);
+
         // --- Barra superior ---
         // TODO: el menú lateral todavía no está hecho, así que el icono no hace nada
         findViewById(R.id.ivProfile).setOnClickListener(v -> abrir(PMTPerfilActivity.class));
@@ -75,6 +83,9 @@ public class PMTInicioActivity extends AppCompatActivity {
 
         // Por último, pedimos los datos del niño para pintar la tarjeta
         cargarNino();
+
+        // Y también cuántos avisos tiene sin leer, para el badge
+        cargarNoLeidos();
     }
 
     // Pide a la API los niños activos del tutor legal que ha iniciado sesión
@@ -134,6 +145,42 @@ public class PMTInicioActivity extends AppCompatActivity {
                 } else {
                     Toast.makeText(PMTInicioActivity.this, R.string.error_generico, Toast.LENGTH_LONG).show();
                 }
+            }
+        });
+    }
+
+    // Pide a la API el resumen de notificaciones del usuario y pinta el badge.
+    // Si falla o no hay red no hacemos nada: en Inicio no queremos molestar
+    // con un Toast por algo que es solo informativo.
+    private void cargarNoLeidos() {
+        int usuarioId = new ConfigApp(this).getUserId();
+
+        if (usuarioId == 0) {
+            // Sin sesión no hay nada que consultar
+            return;
+        }
+
+        String ruta = "/api/notificaciones/" + usuarioId + "/resumen";
+
+        api.getAsync(ruta, NotificacionesResumenApi.class, new ApiService.Callback<NotificacionesResumenApi>() {
+
+            @Override
+            public void onSuccess(NotificacionesResumenApi datos) {
+                // Si el servidor no manda resumen, dejamos el badge oculto
+                if (datos == null || datos.noLeidas <= 0) {
+                    tvBadgeNotices.setVisibility(TextView.GONE);
+                    return;
+                }
+
+                // Si hay alguna sin leer, enseñamos el número dentro del círculo
+                tvBadgeNotices.setText(String.valueOf(datos.noLeidas));
+                tvBadgeNotices.setVisibility(TextView.VISIBLE);
+            }
+
+            @Override
+            public void onError(ApiService.ApiException error) {
+                // Fallo de red o del servidor: ocultamos el badge y no avisamos
+                tvBadgeNotices.setVisibility(TextView.GONE);
             }
         });
     }

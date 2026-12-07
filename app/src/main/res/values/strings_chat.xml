@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos propios de la pantalla de chat.
+    Van en su propio fichero con el prefijo chat_ para no tocar strings.xml.
+-->
+<resources>
+    <string name="chat_sin_mensajes">Sin mensajes</string>
+    <string name="chat_lista_vacia">No tienes conversaciones todavía</string>
+    <string name="chat_sin_sesion">No hay ningún usuario con la sesión iniciada</string>
+    <string name="chat_interlocutor_invalido">No se ha podido abrir la conversación</string>
+</resources>

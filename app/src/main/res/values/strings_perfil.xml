@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Textos propios de la pantalla de PERFIL (editar cuenta).
+    Todas las claves empiezan por "perfil_" para no chocar con strings.xml.
+-->
+<resources>
+    <string name="perfil_boton_editar">Editar perfil</string>
+    <string name="perfil_editar_titulo">Editar perfil</string>
+
+    <string name="perfil_campo_nombre">Nombre</string>
+    <string name="perfil_campo_apellidos">Apellidos</string>
+    <string name="perfil_campo_correo">Correo electrónico</string>
+
+    <string name="perfil_cancelar">Cancelar</string>
+    <string name="perfil_guardar">Guardar</string>
+    <string name="perfil_guardado">Perfil guardado</string>
+
+    <string name="perfil_error_nombre_vacio">Escribe tu nombre</string>
+    <string name="perfil_error_apellidos_vacio">Escribe tus apellidos</string>
+    <string name="perfil_error_correo_vacio">Escribe tu correo</string>
+    <string name="perfil_error_correo_formato">El correo no parece válido</string>
+    <string name="perfil_error_correo_en_uso">Ese correo ya está en uso</string>
+    <string name="perfil_error_revisa_datos">Revisa los datos</string>
+    <string name="perfil_sin_sesion">No hay sesión iniciada</string>
+</resources>

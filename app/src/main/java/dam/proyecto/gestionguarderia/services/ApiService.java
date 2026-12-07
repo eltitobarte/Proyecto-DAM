@@ -286,6 +286,14 @@ public class ApiService implements ApiTest {
     }
 
     /**
+     * PATCH: cambia solo los campos que se mandan en el cuerpo.
+     * Lo usamos para guardar la ficha del menor, el perfil y la contrasena.
+     */
+    public <T> void patchAsync(String path, Object body, Class<T> responseType, Callback<T> callback) {
+        this.requestAsync("PATCH", path, body, responseType, callback);
+    }
+
+    /**
      * Libera el pool de hilos usado por las peticiones asincronas.
      */
     public void shutdown() {

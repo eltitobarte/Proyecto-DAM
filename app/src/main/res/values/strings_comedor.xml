@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos propios de la pantalla del comedor (menú semanal). -->
+<resources>
+    <string name="comedor_dia">%1$s %2$s</string>
+    <string name="comedor_sin_menu">Sin menú</string>
+    <string name="comedor_alergenos">Alérgenos: %1$s</string>
+    <string name="comedor_sin_alumnos">No hay ningún alumno para mostrar el menú.</string>
+</resources>

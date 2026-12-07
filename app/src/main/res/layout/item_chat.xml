@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Una fila del listado de conversaciones.
-    Avatar, nombre en negrita, el puntito de "sin leer" y la flecha de entrar.
+    Avatar, nombre en negrita, el último mensaje debajo, el puntito de
+    "sin leer" y la flecha de entrar.
     La usa el adaptador ChatsAdapter.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -12,11 +13,12 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="22dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="18dp"
         android:gravity="center_vertical"
+        android:minHeight="48dp"
         android:orientation="horizontal">
 
         <ImageView
@@ -28,15 +30,32 @@
             android:src="@drawable/ic_person_24"
             app:tint="@color/avatar_text" />
 
-        <TextView
-            android:id="@+id/tvNombre"
+        <!-- Nombre arriba y último mensaje debajo -->
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:layout_weight="1"
-            android:textColor="@color/on_surface"
-            android:textSize="16sp"
-            android:textStyle="bold" />
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvNombre"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/on_surface"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvUltimoMensaje"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_hint_soft"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <View
             android:id="@+id/puntoNoLeido"

@@ -70,9 +70,11 @@
             android:orientation="vertical"
             android:paddingBottom="16dp">
 
-            <!-- Mensaje recibido del profesor -->
+            <!-- Mensaje de ejemplo del profesor: lo ocultamos porque ahora
+                 los mensajes de verdad los añade Java desde la API -->
             <TextView
                 android:id="@+id/tvMessageReceived"
+                android:visibility="gone"
                 android:layout_width="335dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="9dp"
@@ -84,9 +86,10 @@
                 android:textColor="@color/black"
                 android:textSize="16sp" />
 
-            <!-- Respuesta del familiar -->
+            <!-- Respuesta de ejemplo: también oculta, igual que la de arriba -->
             <TextView
                 android:id="@+id/tvMessageSent"
+                android:visibility="gone"
                 android:layout_width="335dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="61dp"

@@ -200,6 +200,25 @@
                     android:contentDescription="@string/cd_notices"
                     android:src="@drawable/ic_bell_24"
                     app:tint="@color/white" />
+
+                <!-- Badge rojo con el número de avisos sin leer.
+                     Empieza oculto; PMTInicioActivity lo enseña si la API
+                     dice que hay alguno pendiente. -->
+                <TextView
+                    android:id="@+id/tvBadgeNotices"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="top|end"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:background="@drawable/bg_allergen_circle"
+                    android:backgroundTint="@color/logout_red"
+                    android:contentDescription="@string/inicio_badge_no_leidos_cd"
+                    android:gravity="center"
+                    android:textColor="@color/white"
+                    android:textSize="10sp"
+                    android:visibility="gone"
+                    tools:text="2" />
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
