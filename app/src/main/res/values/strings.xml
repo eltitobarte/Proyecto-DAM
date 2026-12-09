@@ -145,9 +145,9 @@
     <string name="child_class">Clase “La Ranita”</string>
     <string name="child_data_title">Datos generales del baby</string>
     <string name="child_card_label">Nº tarjeta sanitaria / seguro</string>
-    <string name="child_card_value">ES-2800-123456-78</string>
+    <string name="child_card_value">2800123456</string>
     <string name="child_pediatrician_label">Pediatra asignado</string>
-    <string name="child_pediatrician_value">Dra. Laura Méndez · 91 234 56 78</string>
+    <string name="child_pediatrician_value">91 234 56 78</string>
     <string name="child_tutors_label">Padres / Madres / Tutores</string>
     <string name="child_tutor_1">María López · +34 600 111 222</string>
     <string name="child_tutor_2">Carlos García · +34 600 333 444</string>

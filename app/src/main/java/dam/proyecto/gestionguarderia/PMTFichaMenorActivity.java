@@ -18,6 +18,9 @@ import dam.proyecto.gestionguarderia.services.ConfigApp;
 import dam.proyecto.gestionguarderia.services.responses.AlumnoApi;
 import dam.proyecto.gestionguarderia.services.responses.RespuestaTutorAlumnos;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Ficha del menor.
  *
@@ -71,18 +74,15 @@ public class PMTFichaMenorActivity extends AppCompatActivity {
         // Creamos el cliente HTTP que usaremos para pedir los datos del niño
         api = new ApiService();
 
-        // La tarjeta y el pediatra todavía no existen en la API;
-        // se quedan como datos locales. Cuando el backend los añada, aquí irá el PATCH.
+        // La tarjeta y el teléfono del pediatra sí existen en la API:
+        // se leen al entrar y se guardan con un PATCH al pulsar Guardar.
 
         // Al entrar solo se ve el botón de editar
         modoEdicion(false);
 
         btnEdit.setOnClickListener(v -> modoEdicion(true));
 
-        btnSave.setOnClickListener(v -> {
-            modoEdicion(false);
-            Toast.makeText(this, R.string.child_saved, Toast.LENGTH_SHORT).show();
-        });
+        btnSave.setOnClickListener(v -> guardarCambios());
 
         btnCancel.setOnClickListener(v -> {
             // Dejamos los datos como estaban antes de empezar a editar
@@ -154,6 +154,9 @@ public class PMTFichaMenorActivity extends AppCompatActivity {
                         aula = encontrado.aula.aulaNombre;
                     }
                     tvChildClass.setText(aula);
+
+                    // Ahora pedimos la tarjeta y el pediatra, que son los datos editables
+                    cargarDatosEditables();
                 } else {
                     // El tutor no tiene ese alumno (o la lista vino vacía)
                     Toast.makeText(PMTFichaMenorActivity.this, R.string.ficha_sin_datos, Toast.LENGTH_LONG).show();
@@ -170,6 +173,110 @@ public class PMTFichaMenorActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    /**
+     * Pide a la API la tarjeta sanitaria y el teléfono del pediatra.
+     *
+     * Usamos /api/alumnos/{id}, que devuelve el alumno entero.
+     * En el endpoint del tutor esos dos campos no vienen, por eso hacemos
+     * esta segunda llamada.
+     */
+    private void cargarDatosEditables() {
+        String ruta = "/api/alumnos/" + alumnoId;
+
+        api.getAsync(ruta, AlumnoApi.class, new ApiService.Callback<AlumnoApi>() {
+
+            @Override
+            public void onSuccess(AlumnoApi alumno) {
+                if (alumno == null) {
+                    return;
+                }
+
+                // La tarjeta es un número. Si no hay, se muestra vacía.
+                if (alumno.tarjetaSanitaria == null) {
+                    etCard.setText("");
+                } else {
+                    etCard.setText(String.valueOf(alumno.tarjetaSanitaria));
+                }
+
+                // El teléfono puede ser null. Si no hay, se muestra vacío.
+                etPediatrician.setText(alumno.telefonoPediatra == null ? "" : alumno.telefonoPediatra);
+
+                // Guardamos una copia para poder cancelar sin perder lo que había.
+                tarjetaAntes = etCard.getText().toString();
+                pediatraAntes = etPediatrician.getText().toString();
+            }
+
+            @Override
+            public void onError(ApiService.ApiException error) {
+                mostrarError(error);
+            }
+        });
+    }
+
+    /**
+     * Guarda la tarjeta y el pediatra con un PATCH.
+     *
+     * Solo mandamos esos dos campos: el resto del alumno no se toca.
+     */
+    private void guardarCambios() {
+        String tarjetaTexto = etCard.getText().toString().trim();
+        String pediatraTexto = etPediatrician.getText().toString().trim();
+
+        // El cuerpo del PATCH lleva solo los campos editables.
+        Map<String, Object> cuerpo = new HashMap<>();
+
+        // La tarjeta solo se manda si el usuario ha escrito algo.
+        if (!tarjetaTexto.isEmpty()) {
+            try {
+                cuerpo.put("tarjetaSanitaria", Integer.parseInt(tarjetaTexto));
+            } catch (NumberFormatException ex) {
+                // Si no es un número, avisamos y no cerramos la edición.
+                Toast.makeText(this, "La tarjeta sanitaria debe ser un número", Toast.LENGTH_LONG).show();
+                return;
+            }
+        }
+
+        // El teléfono se manda siempre; si está vacío, se guarda vacío.
+        cuerpo.put("telefonoPediatra", pediatraTexto);
+
+        // Apagamos el botón mientras se guarda, para no mandar dos PATCH seguidos.
+        btnSave.setEnabled(false);
+
+        api.patchAsync("/api/alumnos/" + alumnoId, cuerpo, AlumnoApi.class,
+                new ApiService.Callback<AlumnoApi>() {
+
+                    @Override
+                    public void onSuccess(AlumnoApi alumno) {
+                        // Lo guardado pasa a ser el nuevo "valor anterior".
+                        tarjetaAntes = etCard.getText().toString();
+                        pediatraAntes = etPediatrician.getText().toString();
+
+                        btnSave.setEnabled(true);
+                        modoEdicion(false);
+                        Toast.makeText(PMTFichaMenorActivity.this,
+                                R.string.child_saved, Toast.LENGTH_SHORT).show();
+                    }
+
+                    @Override
+                    public void onError(ApiService.ApiException error) {
+                        // Si falla, dejamos la pantalla en modo edición para reintentar.
+                        btnSave.setEnabled(true);
+                        mostrarError(error);
+                    }
+                });
+    }
+
+    /**
+     * Muestra el error de red o el error general.
+     */
+    private void mostrarError(ApiService.ApiException error) {
+        if (error.isNetworkError()) {
+            Toast.makeText(this, R.string.error_conexion, Toast.LENGTH_LONG).show();
+        } else {
+            Toast.makeText(this, R.string.error_generico, Toast.LENGTH_LONG).show();
+        }
     }
 
     /**

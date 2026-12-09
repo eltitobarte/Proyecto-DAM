@@ -9,4 +9,8 @@ public class AlumnoApi {
     public String fechaNacimiento;
     public boolean activo;
     public AulaApi aula;
+
+    // Estos dos campos ya existen en la API y se usan en la ficha del menor.
+    public Integer tarjetaSanitaria;
+    public String telefonoPediatra;
 }
