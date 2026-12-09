@@ -120,8 +120,8 @@ public class AuthLoginActivity extends AppCompatActivity {
                 config.setUserSurname(datos.apellidos);
 
                 // El rol viene en una lista; usamos el primero y, si no viene ninguno,
-                // dejamos TUTOR_LEGAL como valor por defecto.
-                String rol = "TUTOR_LEGAL";
+                // dejamos ROLE_TUTOR_LEGAL como valor por defecto.
+                String rol = "ROLE_TUTOR_LEGAL";
                 if (datos.roles != null && datos.roles.length > 0) {
                     rol = datos.roles[0];
                 }
@@ -130,8 +130,17 @@ public class AuthLoginActivity extends AppCompatActivity {
                 // Volvemos a encender el botón por si el usuario vuelve a esta pantalla
                 btnLogin.setEnabled(true);
 
-                // Entramos al inicio de la app y cerramos el login para que no vuelva con "atrás"
-                Intent home = new Intent(AuthLoginActivity.this, PMTInicioActivity.class);
+                // Elegimos la pantalla de inicio según el rol.
+                // Si es profesor o administración, entra por las pantallas PRO.
+                // Si es una familia, entra por las pantallas PMT.
+                Intent home;
+                if (rol.contains("PROFESOR") || rol.contains("ADMIN")) {
+                    home = new Intent(AuthLoginActivity.this, PROEducadorDashboardEducador.class);
+                } else {
+                    home = new Intent(AuthLoginActivity.this, PMTInicioActivity.class);
+                }
+
+                // Entramos y cerramos el login para que no vuelva con "atrás"
                 startActivity(home);
                 finish();
             }
