@@ -136,6 +136,9 @@ public class PROUsuarioCambiarContrasenaEducador extends AppCompatActivity {
                 Intent intent = new Intent(PROUsuarioCambiarContrasenaEducador.this, PROUsuarioConfirmarCambioEducador.class);
                 intent.putExtra("NOMBRE_USUARIO", nombreUsuario);
                 intent.putExtra("CORREO_USUARIO", correoUsuario);
+                // La contrasena nueva viaja hasta la pantalla de confirmacion,
+                // que es la que llama a la API
+                intent.putExtra("CONTRASENA_NUEVA", nueva);
                 startActivity(intent);
                 Toast.makeText(PROUsuarioCambiarContrasenaEducador.this, "Contraseña válida. Pasando a confirmar...", Toast.LENGTH_SHORT).show();
             }

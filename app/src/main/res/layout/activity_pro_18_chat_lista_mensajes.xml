@@ -147,6 +147,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvNombreChat1"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Ana García (Lucas)"
@@ -202,6 +203,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvNombreChat2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Carlos López (María)"
@@ -257,6 +259,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvNombreChat3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Equipo Educador"
@@ -312,6 +315,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvNombreChat4"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Laura Fernández (Hugo)"
@@ -367,6 +371,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvNombreChat5"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Pedro Martínez (Sofía)"
@@ -422,6 +427,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/tvNombreChat6"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Dirección"

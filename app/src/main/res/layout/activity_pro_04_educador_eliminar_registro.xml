@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="¿Eliminar este registro?"
+            android:text="¿Descartar este registro?"
             android:textColor="#000000"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Se borrarán los datos no guardados\n(siesta, biberón y pañales) de Lucas García."
+            android:text="Se descartarán los datos no guardados\n(siesta, comida y pañales)."
             android:textColor="#757575"
             android:textSize="13sp" />
 
@@ -57,7 +57,7 @@
             android:layout_marginTop="24dp"
             android:backgroundTint="#B71C1C"
             android:padding="12dp"
-            android:text="Sí, eliminar cambios"
+            android:text="Sí, descartar cambios"
             android:textColor="@android:color/white"
             android:textSize="14sp"
             android:textStyle="bold" />

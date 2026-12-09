@@ -45,7 +45,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center"
-            android:text="Esta acción eliminará la notificación\n&quot;Excursión clase CEBRA&quot; para todas las familias."
+            android:text="Esta acción eliminará la notificación para todas las familias."
             android:textColor="#757575"
             android:textSize="13sp" />
 

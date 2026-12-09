@@ -1,4 +1,5 @@
 package dam.proyecto.gestionguarderia;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -8,6 +9,12 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * Pantalla de confirmación del menú del comedor.
+ *
+ * <p>No llama a la API: solo enseña el mensaje de éxito del aula que le llega
+ * y vuelve al inicio a los pocos segundos (o al tocar la pantalla).
+ */
 public class PROComidaConfirmacionMenu extends AppCompatActivity {
 
     private TextView tvIconoCheckComida, tvTituloConfirmacionComida, tvSubtituloConfirmacionComida;
@@ -24,9 +31,10 @@ public class PROComidaConfirmacionMenu extends AppCompatActivity {
         tvTituloConfirmacionComida = findViewById(R.id.tvTituloConfirmacionComida);
         tvSubtituloConfirmacionComida = findViewById(R.id.tvSubtituloConfirmacionComida);
 
-        // 2. Personalizar el texto si recibimos el aula desde PROComidaMenuSemanal
+        // 2. Personalizar el texto con el aula que venimos de ver
         String aula = getIntent().getStringExtra("AULA");
         if (aula != null && !aula.isEmpty()) {
+            tvTituloConfirmacionComida.setText("Se ha guardado el menú\nsemanal de " + aula + ".");
             tvSubtituloConfirmacionComida.setText(
                     "El menú quedará visible para las familias de la clase " + aula +
                             ". Espere unos segundos y será redirigido a la pantalla principal."

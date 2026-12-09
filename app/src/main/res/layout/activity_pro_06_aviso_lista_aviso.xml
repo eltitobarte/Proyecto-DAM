@@ -68,6 +68,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:id="@+id/tvContadorAvisos"
                         android:text="3 publicados"
                         android:textColor="#9E9E9E"
                         android:textSize="13sp" />
@@ -77,6 +78,7 @@
 
                 <!-- Aviso 1: Brote de varicela -->
                 <LinearLayout
+                    android:id="@+id/cardAviso1"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -112,6 +114,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
+                        android:id="@+id/tvDescAviso1"
                         android:text="Los niños no vacunados no deben asistir hasta nuevo aviso."
                         android:textColor="#616161"
                         android:textSize="13sp" />
@@ -119,6 +122,7 @@
 
                 <!-- Aviso 2: Excursión clase CEBRA -->
                 <LinearLayout
+                    android:id="@+id/cardAviso2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -154,6 +158,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
+                        android:id="@+id/tvDescAviso2"
                         android:text="Justificante firmado antes del 24 de julio (firma: Roberto)."
                         android:textColor="#616161"
                         android:textSize="13sp" />
@@ -161,6 +166,7 @@
 
                 <!-- Aviso 3: Recordatorio de acceso -->
                 <LinearLayout
+                    android:id="@+id/cardAviso3"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -196,6 +202,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
+                        android:id="@+id/tvDescAviso3"
                         android:text="Traed mochila con recambio de ropa y calzado."
                         android:textColor="#616161"
                         android:textSize="13sp" />

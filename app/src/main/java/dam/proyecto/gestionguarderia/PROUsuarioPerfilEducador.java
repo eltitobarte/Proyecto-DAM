@@ -1,6 +1,5 @@
 package dam.proyecto.gestionguarderia;
 
-
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
@@ -13,6 +12,12 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import dam.proyecto.gestionguarderia.services.ApiService;
+import dam.proyecto.gestionguarderia.services.ConfigApp;
+import dam.proyecto.gestionguarderia.services.responses.UsuarioApi;
+
+// Perfil del educador. Pide sus datos a la API y permite cambiar la contrasena
+// o cerrar la sesion.
 public class PROUsuarioPerfilEducador extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
@@ -20,6 +25,14 @@ public class PROUsuarioPerfilEducador extends AppCompatActivity {
     private TextView tvNombrePerfil, tvRolPerfil, tvCentroPerfil, tvCorreoPerfil;
     private Button btnCambiarContrasena;
     private TextView btnCerrarSesion;
+
+    // Cliente para hablar con la API
+    private ApiService api;
+
+    // Datos del usuario logueado
+    private int miId;
+    private String nombreActual = "";
+    private String correoActual = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,7 +55,13 @@ public class PROUsuarioPerfilEducador extends AppCompatActivity {
         btnCambiarContrasena = findViewById(R.id.btnCambiarContrasena);
         btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
 
-        // 2. Barra superior: volver al Dashboard desde el menú
+        // 2. Cliente de la API y usuario logueado
+        api = new ApiService();
+        ConfigApp config = new ConfigApp(this);
+        api.setToken(config.getToken());
+        miId = config.getUserId();
+
+        // 3. Barra superior: volver al Dashboard desde el menu
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -59,23 +78,18 @@ public class PROUsuarioPerfilEducador extends AppCompatActivity {
             }
         });
 
-        // 3. Botón Cambiar contraseña -> Navega a PROUsuarioCambiarContrasenaEducador
+        // 4. Boton Cambiar contrasena -> Navega a PROUsuarioCambiarContrasenaEducador
         btnCambiarContrasena.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String nombre = tvNombrePerfil.getText().toString();
-                String correo = tvCorreoPerfil.getText().toString();
-
-                // Descomenta estas líneas en cuanto creemos PROUsuarioCambiarContrasenaEducador.java:
-                // Intent intent = new Intent(PROUsuarioPerfilEducador.this, PROUsuarioCambiarContrasenaEducador.class);
-                // intent.putExtra("NOMBRE_USUARIO", nombre);
-                // intent.putExtra("CORREO_USUARIO", correo);
-                // startActivity(intent);
-                Toast.makeText(PROUsuarioPerfilEducador.this, "Abriendo cambio de contraseña...", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(PROUsuarioPerfilEducador.this, PROUsuarioCambiarContrasenaEducador.class);
+                intent.putExtra("NOMBRE_USUARIO", nombreActual);
+                intent.putExtra("CORREO_USUARIO", correoActual);
+                startActivity(intent);
             }
         });
 
-        // 4. Botón Cerrar sesión
+        // 5. Boton Cerrar sesion
         btnCerrarSesion.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -85,16 +99,143 @@ public class PROUsuarioPerfilEducador extends AppCompatActivity {
                         .setPositiveButton("Sí, salir", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                Toast.makeText(PROUsuarioPerfilEducador.this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
-                                Intent intent = new Intent(PROUsuarioPerfilEducador.this, PROEducadorDashboardEducador.class);
-                                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                                startActivity(intent);
-                                finish();
+                                cerrarSesion();
                             }
                         })
                         .setNegativeButton("Cancelar", null)
                         .show();
             }
         });
+
+        // 6. Pedimos los datos reales del usuario
+        cargarPerfil();
+    }
+
+    /**
+     * Pide a la API los datos del usuario logueado y los pinta en pantalla.
+     */
+    private void cargarPerfil() {
+        if (miId == 0) {
+            Toast.makeText(this, "No hay ninguna sesión iniciada", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        String ruta = "/api/usuarios/" + miId;
+
+        api.getAsync(ruta, UsuarioApi.class, new ApiService.Callback<UsuarioApi>() {
+            @Override
+            public void onSuccess(UsuarioApi usuario) {
+                pintarPerfil(usuario);
+            }
+
+            @Override
+            public void onError(ApiService.ApiException error) {
+                if (error.isNetworkError()) {
+                    Toast.makeText(PROUsuarioPerfilEducador.this, R.string.error_conexion, Toast.LENGTH_LONG).show();
+                } else {
+                    Toast.makeText(PROUsuarioPerfilEducador.this, R.string.error_generico, Toast.LENGTH_LONG).show();
+                }
+            }
+        });
+    }
+
+    /**
+     * Rellena los textos del perfil con lo que ha devuelto el servidor.
+     */
+    private void pintarPerfil(UsuarioApi usuario) {
+        if (usuario == null) {
+            return;
+        }
+
+        String nombreCompleto = nombreCompleto(usuario.nombre, usuario.apellidos);
+        String rol = rolLegible(usuario);
+
+        String centro = "—";
+        if (usuario.aula != null && usuario.aula.aulaNombre != null
+                && !usuario.aula.aulaNombre.trim().isEmpty()) {
+            centro = usuario.aula.aulaNombre;
+        }
+
+        String correo = (usuario.correoElectronico == null) ? "" : usuario.correoElectronico;
+
+        // Guardamos los datos para pasarlos a la pantalla de cambio de contrasena
+        nombreActual = nombreCompleto;
+        correoActual = correo;
+
+        // Cabecera
+        tvNombreUsuarioCabecera.setText(nombreCompleto);
+        tvRolUsuarioCabecera.setText(rol);
+
+        // Avatar con la inicial del nombre
+        if (!nombreCompleto.isEmpty()) {
+            tvAvatarUsuario.setText(nombreCompleto.substring(0, 1).toUpperCase());
+        }
+
+        // Datos del perfil
+        tvNombrePerfil.setText(nombreCompleto);
+        tvRolPerfil.setText(rol);
+        tvCentroPerfil.setText(centro);
+        tvCorreoPerfil.setText(correo);
+    }
+
+    /**
+     * Junta nombre y apellidos sin dejar espacios de mas.
+     */
+    private String nombreCompleto(String nombre, String apellidos) {
+        String texto = (nombre == null ? "" : nombre) + " " + (apellidos == null ? "" : apellidos);
+        return texto.trim();
+    }
+
+    /**
+     * Convierte el primer rol de la API en un texto legible.
+     */
+    private String rolLegible(UsuarioApi usuario) {
+        if (usuario.roles == null || usuario.roles.isEmpty()) {
+            return "—";
+        }
+
+        String rol = usuario.roles.get(0);
+        if (rol == null) {
+            return "—";
+        }
+        if (rol.contains("PROFESOR")) {
+            return "Educador";
+        }
+        if (rol.contains("TUTOR_LEGAL")) {
+            return "Familia";
+        }
+        if (rol.contains("ADMIN")) {
+            return "Dirección";
+        }
+        return rol.replace("ROLE_", "");
+    }
+
+    /**
+     * Limpia la sesion guardada y vuelve a la pantalla de login.
+     */
+    private void cerrarSesion() {
+        ConfigApp config = new ConfigApp(this);
+        config.setUserId(0);
+        config.setRole("GUEST");
+        config.setToken("");
+        config.setUserName("");
+        config.setUserSurname("");
+        config.setUserEmail("");
+
+        Toast.makeText(PROUsuarioPerfilEducador.this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
+
+        Intent intent = new Intent(PROUsuarioPerfilEducador.this, AuthLoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(intent);
+        finish();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        // Cerramos los hilos del cliente HTTP
+        if (api != null) {
+            api.shutdown();
+        }
     }
 }

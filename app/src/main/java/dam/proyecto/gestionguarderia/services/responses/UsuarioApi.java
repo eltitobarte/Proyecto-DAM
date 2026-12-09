@@ -11,4 +11,7 @@ public class UsuarioApi {
     public String apellidos;
     public List<String> roles;
     public List<TelefonoApi> telefonos;
+
+    // Solo viene relleno cuando el usuario es un profesor (su aula).
+    public AulaApi aula;
 }

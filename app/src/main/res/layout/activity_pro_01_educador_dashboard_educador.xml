@@ -63,7 +63,7 @@
                     android:id="@+id/tvNombreAula"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Aula: La Ranita"
+                    android:text="Aula: —"
                     android:textColor="#000000"
                     android:textSize="18sp"
                     android:textStyle="bold" />
@@ -72,7 +72,7 @@
                     android:id="@+id/tvAlumnosPresentes"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="5 alumnos presentes hoy"
+                    android:text="0 alumnos en el aula"
                     android:textColor="#757575"
                     android:textSize="14sp" />
             </LinearLayout>

@@ -1,4 +1,5 @@
 package dam.proyecto.gestionguarderia;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -8,6 +9,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+// Aviso para descartar los cambios del registro que aun no se han guardado.
+// No hay endpoint para borrar registros: solo se descarta lo que hay en pantalla.
 public class PROEducadorEliminarRegistro extends AppCompatActivity {
 
     private TextView tvMensajeEliminar;
@@ -26,10 +29,10 @@ public class PROEducadorEliminarRegistro extends AppCompatActivity {
         // 2. Personalizar mensaje si recibimos el nombre del alumno por Intent
         String nombreAlumno = getIntent().getStringExtra("NOMBRE_ALUMNO");
         if (nombreAlumno != null && !nombreAlumno.isEmpty()) {
-            tvMensajeEliminar.setText("Se borrarán los datos no guardados\n(siesta, biberón y pañales) de " + nombreAlumno + ".");
+            tvMensajeEliminar.setText("Se descartarán los datos no guardados\n(siesta, comida y pañales) de " + nombreAlumno + ".");
         }
 
-        // 3. Botón "Sí, eliminar cambios"
+        // 3. Botón "Sí, descartar cambios"
         btnEliminarCambios.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

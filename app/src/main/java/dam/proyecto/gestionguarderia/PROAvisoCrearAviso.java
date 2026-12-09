@@ -1,4 +1,5 @@
 package dam.proyecto.gestionguarderia;
+
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -12,6 +13,12 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * Formulario para crear un aviso.
+ *
+ * <p>Esta pantalla todavia no llama a la API: solo recoge los datos y los manda
+ * a la pantalla de confirmacion, que es la que publica de verdad.</p>
+ */
 public class PROAvisoCrearAviso extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
@@ -19,8 +26,9 @@ public class PROAvisoCrearAviso extends AppCompatActivity {
     private TextView btnNivelRojo, btnNivelAmarillo, btnNivelAzul;
     private Button btnPublicarAviso, btnCancelarAviso;
 
-    private String nivelSeleccionado = "Amarillo · Aviso";
-    private String iconoNivel = "🟡";
+    // Lo que se ve en pantalla ("Rojo · Crítico") y lo que entiende la API ("rojo")
+    private String nivelVisible = "Amarillo · Aviso";
+    private String nivelTexto = "amarillo";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,7 +49,7 @@ public class PROAvisoCrearAviso extends AppCompatActivity {
         btnPublicarAviso = findViewById(R.id.btnPublicarAviso);
         btnCancelarAviso = findViewById(R.id.btnCancelarAviso);
 
-        // 2. Barra superior: Menú (Dashboard) y Perfil
+        // 2. Barra superior: Menu (Dashboard) y Perfil
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -63,25 +71,25 @@ public class PROAvisoCrearAviso extends AppCompatActivity {
         btnNivelRojo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                seleccionarNivel("Rojo · Crítico", "🔴", btnNivelRojo);
+                seleccionarNivel("Rojo · Crítico", "rojo", btnNivelRojo);
             }
         });
 
         btnNivelAmarillo.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                seleccionarNivel("Amarillo · Aviso", "🟡", btnNivelAmarillo);
+                seleccionarNivel("Amarillo · Aviso", "amarillo", btnNivelAmarillo);
             }
         });
 
         btnNivelAzul.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                seleccionarNivel("Azul · Recordatorio", "🔵", btnNivelAzul);
+                seleccionarNivel("Azul · Recordatorio", "azul", btnNivelAzul);
             }
         });
 
-// 4. Botón Publicar aviso -> Navega a la pantalla de confirmación
+        // 4. Boton Publicar aviso -> pasa los datos a la pantalla de confirmacion
         btnPublicarAviso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -89,21 +97,22 @@ public class PROAvisoCrearAviso extends AppCompatActivity {
                 String descripcion = etDescripcionAviso.getText().toString().trim();
 
                 if (titulo.isEmpty()) {
-                    Toast.makeText(PROAvisoCrearAviso.this, "Introduce un título para el aviso", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(PROAvisoCrearAviso.this,
+                            "Introduce un título para el aviso", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                String tituloConIcono = iconoNivel + "  " + titulo;
-
                 Intent intent = new Intent(PROAvisoCrearAviso.this, PROAvisoConfirmarAviso.class);
-                intent.putExtra("TITULO_AVISO", tituloConIcono);
-                intent.putExtra("NIVEL_AVISO", iconoNivel + " " + nivelSeleccionado);
+                // El titulo va limpio, sin iconos: los emojis los pone la pantalla, no el dato
+                intent.putExtra("TITULO_AVISO", titulo);
+                intent.putExtra("NIVEL_AVISO", nivelVisible);
+                intent.putExtra("NIVEL_TEXTO", nivelTexto);
                 intent.putExtra("DESCRIPCION_AVISO", descripcion);
                 startActivity(intent);
             }
         });
 
-        // 5. Botón Cancelar -> Vuelve a AvisosListaAvisos sin publicar
+        // 5. Boton Cancelar -> vuelve al listado sin publicar nada
         btnCancelarAviso.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -112,9 +121,12 @@ public class PROAvisoCrearAviso extends AppCompatActivity {
         });
     }
 
-    private void seleccionarNivel(String nivel, String icono, TextView botonActivo) {
-        nivelSeleccionado = nivel;
-        iconoNivel = icono;
+    /**
+     * Marca el nivel elegido y guarda su nombre visible y su clave para la API.
+     */
+    private void seleccionarNivel(String nivel, String clave, TextView botonActivo) {
+        nivelVisible = nivel;
+        nivelTexto = clave;
 
         resetearBotonNivel(btnNivelRojo);
         resetearBotonNivel(btnNivelAmarillo);

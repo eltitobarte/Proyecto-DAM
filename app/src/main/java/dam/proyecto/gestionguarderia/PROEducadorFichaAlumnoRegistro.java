@@ -1,4 +1,5 @@
 package dam.proyecto.gestionguarderia;
+
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -12,6 +13,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+// Ficha del alumno: aqui el educador elige siesta, comida y panales.
+// No llama a la API: recoge los datos y se los pasa a la pantalla de confirmar.
 public class PROEducadorFichaAlumnoRegistro extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
@@ -39,6 +42,9 @@ public class PROEducadorFichaAlumnoRegistro extends AppCompatActivity {
     private EditText etObservaciones;
     private Button btnGuardarRegistro;
 
+    // Id del alumno que nos llega desde el dashboard (0 = no ha llegado)
+    private int alumnoId = 0;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -58,8 +64,17 @@ public class PROEducadorFichaAlumnoRegistro extends AppCompatActivity {
         etObservaciones = findViewById(R.id.etObservaciones);
         btnGuardarRegistro = findViewById(R.id.btnGuardarRegistro);
 
-        // 2. Recibir nombre del alumno
+        // 2. Recibimos el id y el nombre del alumno desde el dashboard
+        alumnoId = getIntent().getIntExtra("ALUMNO_ID", 0);
         String nombreRecibido = getIntent().getStringExtra("NOMBRE_ALUMNO");
+
+        if (alumnoId == 0) {
+            // Sin alumno no se puede guardar un registro
+            Toast.makeText(this, "No se ha recibido el alumno. Vuelve al listado.", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
+
         if (nombreRecibido != null && !nombreRecibido.isEmpty()) {
             tvNombreAlumno.setText(nombreRecibido);
             tvInicialAlumno.setText(String.valueOf(nombreRecibido.charAt(0)).toUpperCase());
@@ -135,22 +150,27 @@ public class PROEducadorFichaAlumnoRegistro extends AppCompatActivity {
             }
         });
 
-        // 6. Guardar registro y pasar a Confirmar
+        // 6. Guardar registro: NO se llama a la API, se pasa todo a Confirmar
         btnGuardarRegistro.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String nombre = tvNombreAlumno.getText().toString();
-                String resumenAlimentacion = menuSeleccionado + " (" + mlSeleccionado + ") · Tomado " + porcentajeSeleccionado;
+                String comida = menuSeleccionado + " (" + mlSeleccionado + ") · Tomado " + porcentajeSeleccionado;
                 String resumenPanal = "💦 Pipí: " + pipiSeleccionado + " veces | 💩 Caca: " + cacaSeleccionado + " veces";
                 String resumenSiesta = tvEstadoSiesta.getText().toString();
                 String observaciones = etObservaciones.getText().toString().trim();
 
                 Intent intent = new Intent(PROEducadorFichaAlumnoRegistro.this, PROEducadorConfirmarRegistroDiario.class);
+                intent.putExtra("ALUMNO_ID", alumnoId);
                 intent.putExtra("NOMBRE_ALUMNO", nombre);
                 intent.putExtra("SIESTA", resumenSiesta);
-                intent.putExtra("ALIMENTACION", resumenAlimentacion);
+                intent.putExtra("ALIMENTACION", comida);
                 intent.putExtra("PANAL", resumenPanal);
                 intent.putExtra("OBSERVACIONES", observaciones);
+                // Estos dos se usan para montar el JSON del registro diario
+                intent.putExtra("COMIDA", comida);
+                intent.putExtra("ANIMO", "contento");
+                intent.putExtra("INCIDENCIA", observaciones);
                 startActivity(intent);
             }
         });

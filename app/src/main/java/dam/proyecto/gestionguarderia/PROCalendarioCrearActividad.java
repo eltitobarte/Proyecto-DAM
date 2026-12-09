@@ -1,4 +1,5 @@
 package dam.proyecto.gestionguarderia;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -10,6 +11,15 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.Calendar;
+import java.util.Locale;
+
+/**
+ * Formulario para crear un evento del calendario.
+ *
+ * Esta pantalla no llama a la API: solo recoge y valida los datos y se los
+ * pasa a PROCalendarioConfirmarActividad, que es quien hace el POST.
+ */
 public class PROCalendarioCrearActividad extends AppCompatActivity {
 
     private ImageView btnMenu, btnPerfil;
@@ -36,14 +46,33 @@ public class PROCalendarioCrearActividad extends AppCompatActivity {
         btnGuardarEvento = findViewById(R.id.btnGuardarEvento);
         btnEliminarEvento = findViewById(R.id.btnEliminarEvento);
 
-        // 2. cuando recibimos el día seleccionado desde PROCalendarioVistaCalendario, actualizamos la fecha
+        // El boton de eliminar no tiene sentido en un formulario de alta
+        btnEliminarEvento.setVisibility(View.GONE);
+
+        // 2. Si nos llega el dia seleccionado, rellenamos la fecha con el mes actual
+        Calendar hoy = Calendar.getInstance();
         String dia = getIntent().getStringExtra("DIA_EVENTO");
         if (dia != null && !dia.isEmpty()) {
             diaRecibido = dia;
-            etFechaEvento.setText(dia + "/09/2026");
+        } else {
+            // Sin dia en el intent, proponemos el dia de hoy
+            diaRecibido = String.valueOf(hoy.get(Calendar.DAY_OF_MONTH));
         }
 
-        // 3. Barra superior: Menú (Dashboard) y Perfil
+        int diaNumero;
+        try {
+            diaNumero = Integer.parseInt(diaRecibido.trim());
+        } catch (NumberFormatException ex) {
+            // Si el dia no es un numero, dejamos el 1 para no romper el formulario
+            diaNumero = 1;
+        }
+
+        etFechaEvento.setText(String.format(Locale.US, "%02d/%02d/%04d",
+                diaNumero,
+                hoy.get(Calendar.MONTH) + 1,
+                hoy.get(Calendar.YEAR)));
+
+        // 3. Barra superior: Menu (Dashboard) y Perfil
         btnMenu.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -61,7 +90,7 @@ public class PROCalendarioCrearActividad extends AppCompatActivity {
             }
         });
 
-        // 4. Botón Guardar evento -> Navega a PROCalendarioConfirmarActividad
+        // 4. Guardar -> validamos y pasamos los datos a la pantalla de confirmacion
         btnGuardarEvento.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -71,7 +100,14 @@ public class PROCalendarioCrearActividad extends AppCompatActivity {
                 String descripcion = etDescripcionEvento.getText().toString().trim();
 
                 if (titulo.isEmpty()) {
-                    Toast.makeText(PROCalendarioCrearActividad.this, "Introduce un título para el evento", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(PROCalendarioCrearActividad.this,
+                            "Introduce un título para el evento", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                if (fecha.isEmpty()) {
+                    Toast.makeText(PROCalendarioCrearActividad.this,
+                            "Introduce una fecha (DD/MM/AAAA)", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -82,21 +118,6 @@ public class PROCalendarioCrearActividad extends AppCompatActivity {
                 intent.putExtra("DESCRIPCION_EVENTO", descripcion);
                 intent.putExtra("DIA_EVENTO", diaRecibido);
                 startActivity(intent);
-                Toast.makeText(PROCalendarioCrearActividad.this, "Guardando evento: " + titulo, Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        // 5. Botón Eliminar evento -> Abre el modal de confirmación PROCalendarioEliminarActividad
-        btnEliminarEvento.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                String titulo = etTituloEvento.getText().toString().trim();
-
-                Intent intent = new Intent(PROCalendarioCrearActividad.this, PROCalendarioEliminarActividad.class);
-                intent.putExtra("NOMBRE_ACTIVIDAD", titulo.isEmpty() ? "este evento" : titulo);
-                intent.putExtra("DIA_EVENTO", diaRecibido);
-                startActivity(intent);
-                Toast.makeText(PROCalendarioCrearActividad.this, "Abriendo confirmación de borrado...", Toast.LENGTH_SHORT).show();
             }
         });
     }

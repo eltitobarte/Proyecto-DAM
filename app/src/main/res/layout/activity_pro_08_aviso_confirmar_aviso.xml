@@ -92,7 +92,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Excursión al Planetario de Madrid"
                 android:textColor="#000000"
                 android:textSize="15sp"
                 android:textStyle="bold" />
@@ -120,7 +119,6 @@
                 android:background="#A3C9A8"
                 android:paddingHorizontal="16dp"
                 android:paddingVertical="6dp"
-                android:text="🟡 Amarillo · Aviso"
                 android:textColor="#000000"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -145,7 +143,6 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="La excursión será el 24 de septiembre de 09:00 a 15:00. Autorización firmada por las familias antes del 22."
                 android:textColor="#000000"
                 android:textSize="13sp" />
 
