@@ -301,12 +301,8 @@ public class PMTPerfilActivity extends AppCompatActivity {
     // Borra la sesión y vuelve al login, para que "atrás" no nos devuelva aquí
     private void cerrarSesion() {
         ConfigApp config = new ConfigApp(this);
-        config.setToken("");
-        config.setRole("GUEST");
-        config.setUserId(0);
-        config.setUserName("");
-        config.setUserSurname("");
-        config.setUserEmail("");
+        // El cierre lo hace ConfigApp de una sola vez, así no se olvida ningún campo
+        config.cerrarSesion();
 
         Intent login = new Intent(this, AuthLoginActivity.class);
         login.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

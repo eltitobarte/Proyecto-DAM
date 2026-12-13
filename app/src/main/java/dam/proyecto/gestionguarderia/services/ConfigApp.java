@@ -385,6 +385,32 @@ public class ConfigApp extends SQLiteOpenHelper {
     }
 
     /**
+     * Metodo para cerrar la sesion de golpe.
+     * Deja la fila como recien instalada (sin usuario, rol GUEST) en una sola
+     * escritura, para que cada pantalla no tenga que acordarse de limpiar
+     * campo por campo (y no se olvide ninguno, como pasaba con "user").
+     * @return
+     */
+    public boolean cerrarSesion() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+
+        values.put("user_id", 0);
+        values.put("user", "");
+        values.put("role", "GUEST");
+        values.put("token", "");
+        values.put("user_name", "");
+        values.put("user_surname", "");
+        values.put("user_phone", "");
+        values.put("user_email", "");
+
+        int affected = db.update(this.table, values, this.clausure, this.row );
+
+        db.close();
+        return affected > 0;
+    }
+
+    /**
      * Metodo general para actualizar los datos de usuario
      * @param user
      * @param role

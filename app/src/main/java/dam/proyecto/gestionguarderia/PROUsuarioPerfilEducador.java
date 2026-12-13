@@ -215,17 +215,15 @@ public class PROUsuarioPerfilEducador extends AppCompatActivity {
      */
     private void cerrarSesion() {
         ConfigApp config = new ConfigApp(this);
-        config.setUserId(0);
-        config.setRole("GUEST");
-        config.setToken("");
-        config.setUserName("");
-        config.setUserSurname("");
-        config.setUserEmail("");
+        // El cierre lo hace ConfigApp de una sola vez, así no se olvida ningún campo
+        config.cerrarSesion();
 
         Toast.makeText(PROUsuarioPerfilEducador.this, "Sesión cerrada", Toast.LENGTH_SHORT).show();
 
+        // CLEAR_TASK (y no CLEAR_TOP) para vaciar la pila entera: si no, "atrás"
+        // desde el login volvía al dashboard con la sesión ya borrada.
         Intent intent = new Intent(PROUsuarioPerfilEducador.this, AuthLoginActivity.class);
-        intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
     }
